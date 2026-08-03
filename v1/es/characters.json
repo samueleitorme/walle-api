@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "message": "ok",
+  "results": [
+    {"id":1,"name":"wall·e","description":"Tras 700 años solo en la Tierra como el último Robot Compactador de Basura Clase Tierra, WALL·E ha desarrollado un fallo: una personalidad.","poster":"https://samueleitorme.github.io/walle-api/img/wall-e.jpeg"},
+    {"id":2,"name":"eve","description":"Una elegante Evaluadora de Vegetación Extraterrestre de última generación. EVE siempre está centrada en su misión.","poster":"https://samueleitorme.github.io/walle-api/img/eve.jpeg"},
+    {"id":3,"name":"auto","description":"El piloto automático de la Axiom durante sus 700 años de viaje. Auto es frío, mecánico y bastante controlador con el capitán.","poster":"https://samueleitorme.github.io/walle-api/img/auto.jpeg"},
+    {"id":4,"name":"vn-go","description":"Robot pintor con un sistema multicolor de distribución de pigmentos para todas las necesidades de pintura de la Axiom.","poster":"https://samueleitorme.github.io/walle-api/img/vn-go.jpeg"},
+    {"id":5,"name":"vaq-m","description":"Robot aspiradora de cuello extensible a bordo de la Axiom. Está programado para limpiar y fregar, pero es propenso a los estornudos.","poster":"https://samueleitorme.github.io/walle-api/img/vaq-m.jpeg"},
+    {"id":6,"name":"pr-t","description":"Peluquera robótica de la Axiom, programada para conversar mientras peina con su avanzada tecnología de corte.","poster":"https://samueleitorme.github.io/walle-api/img/pr-t.jpeg"},
+    {"id":7,"name":"hal","description":"Una resistente y leal cucaracha que sobrevive con aperitivos dulces. Hal es la mascota y mejor amiga de WALL·E en la Tierra.","poster":"https://samueleitorme.github.io/walle-api/img/hal.jpeg"},
+    {"id":8,"name":"m-o","description":"M-O, Microbio Obliterador, es un robot limpiador que elimina con entusiasmo cualquier contaminante que llegue a la Axiom.","poster":"https://samueleitorme.github.io/walle-api/img/m-o.jpeg"},
+    {"id":9,"name":"l-t","description":"Robot de iluminación de la Axiom. L-T utiliza una bombilla halógena de 120 vatios de doble ajuste y un armazón magnético antigravedad.","poster":"https://samueleitorme.github.io/walle-api/img/l-t.jpeg"},
+    {"id":10,"name":"han-s","description":"Uno de los muchos robots de masaje de la Axiom, con pantalla relajante y un chip de comportamiento tranquilo.","poster":"https://samueleitorme.github.io/walle-api/img/han-s.jpeg"},
+    {"id":11,"name":"go-4","description":"Pequeñas unidades reconocibles por sus luces rojas, encargadas de supervisar la seguridad de la Axiom.","poster":"https://samueleitorme.github.io/walle-api/img/go-4.jpeg"},
+    {"id":12,"name":"d-fib","description":"El robot desfibrilador de la Axiom, propenso a suministrar demasiada carga con sus palas. Suele decir «¿despejado?». ","poster":"https://samueleitorme.github.io/walle-api/img/d-fib.jpeg"},
+    {"id":13,"name":"brl-a","description":"Robot paraguas utilizado para dar sombra a los pasajeros de la Axiom con más frecuencia que para protegerlos de la lluvia.","poster":"https://samueleitorme.github.io/walle-api/img/brl-a.jpeg"}
+  ]
+}

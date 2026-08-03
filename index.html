@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b0f">
+    <meta name="description" content="WALLE·API: archivo de unidades y personajes inspirado en WALL·E.">
+    <title>WALLE·API · Archivo de unidades</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="WALLE API, ir al inicio">WALLE<span>·</span>API</a>
+      <a class="repo-link" href="https://github.com/samueleitorme/walle-api" target="_blank" rel="noreferrer">GitHub</a>
+    </header>
+
+    <main id="inicio">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-banner" aria-hidden="true"></div>
+        <div class="star-field" aria-hidden="true"></div>
+        <div class="orbit-scene" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="unit-portrait wall-e-portrait"><img src="img/wall-e.jpeg" alt=""></div>
+          <div class="unit-portrait eve-portrait"><img src="img/eve.jpeg" alt=""></div>
+          <div class="flight-trail"></div>
+        </div>
+        <div class="hero-content">
+          <p class="kicker">TRANSMISIÓN DESDE EL ESPACIO · AÑO 2805</p>
+          <h1 id="hero-title">Entre estrellas,<br><em>todo puede flotar.</em></h1>
+          <p class="hero-copy">Una pequeña colección de unidades que se encuentran, se mueven y dejan una señal encendida en la inmensidad.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#unidades">Explorar unidades</a>
+            <a class="watch-button" href="https://www.disneyplus.com/es-es/movies/wall-e-batall%C3%B3n-de-limpieza/5G1wpZC2Lb6I" target="_blank" rel="noreferrer">Ver la película en Disney+</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="archive-panel" aria-labelledby="endpoint-title">
+        <div class="panel-label"><span aria-hidden="true">◈</span> TERMINAL DE DATOS</div>
+        <div class="endpoint-row">
+          <div>
+            <h2 id="endpoint-title">Archivo de unidades recuperado</h2>
+            <p>Consulta el catálogo completo en formato JSON.</p>
+          </div>
+          <code id="endpoint-url">/v1/es/characters.json</code>
+          <button id="copy-endpoint" type="button">Copiar endpoint</button>
+        </div>
+        <pre aria-label="Ejemplo de uso en JavaScript"><code><span class="code-muted">const</span> response = <span class="code-muted">await</span> fetch(<span class="code-string">'https://samueleitorme.github.io/walle-api/v1/es/characters.json'</span>);
+<span class="code-muted">const</span> { results } = <span class="code-muted">await</span> response.json();</code></pre>
+      </section>
+
+      <section class="documentation" aria-labelledby="docs-title">
+        <div>
+          <p class="kicker">PROTOCOLO DE ACCESO</p>
+          <h2 id="docs-title">La misma señal, tres idiomas.</h2>
+          <p>La primera versión localizada conserva el mismo formato de respuesta para que puedas cambiar de idioma sin adaptar tu código.</p>
+        </div>
+        <ul class="routes-list" aria-label="Endpoints disponibles">
+          <li><span>ES</span><code>/v1/es/characters.json</code></li>
+          <li><span>EN</span><code>/v1/en/characters.json</code></li>
+          <li><span>DE</span><code>/v1/de/characters.json</code></li>
+        </ul>
+      </section>
+
+      <section class="units" id="unidades" aria-labelledby="units-title">
+        <div class="section-heading">
+          <div><p class="kicker">CATÁLOGO V1</p><h2 id="units-title">Unidades del archivo</h2></div>
+          <p id="unit-count" aria-live="polite">Cargando unidades…</p>
+        </div>
+        <div class="cards" id="character-cards" aria-live="polite" aria-busy="true"></div>
+        <p class="load-error" id="load-error" hidden>No se ha podido recuperar el archivo. Comprueba la conexión e inténtalo de nuevo.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>WALLE·API es un proyecto de fans no oficial. WALL·E y sus personajes pertenecen a sus respectivos propietarios.</p>
+      <p>Imágenes obtenidas de <a href="https://wayback-api.archive.org/" target="_blank" rel="noreferrer">Wayback API Archive</a>.</p>
+    </footer>
+    <script src="js/app.js"></script>
+  </body>
+</html>

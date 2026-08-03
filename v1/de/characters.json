@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "message": "ok",
+  "results": [
+    {"id":1,"name":"wall·e","description":"Nach 700 Jahren allein auf der Erde als letzter Müllentsorgungsroboter der Earth-Klasse hat WALL-E einen Defekt entwickelt: eine Persönlichkeit.","poster":"https://samueleitorme.github.io/walle-api/img/wall-e.jpeg"},
+    {"id":2,"name":"eve","description":"Eine elegante, hochmoderne außerirdische Vegetationsauswerterin. EVE konzentriert sich stets auf ihren Auftrag.","poster":"https://samueleitorme.github.io/walle-api/img/eve.jpeg"},
+    {"id":3,"name":"auto","description":"Der Autopilot der Axiom während ihrer 700 Jahre im All. Auto ist kalt, mechanisch und dem Kapitän gegenüber ziemlich kontrollierend.","poster":"https://samueleitorme.github.io/walle-api/img/auto.jpeg"},
+    {"id":4,"name":"vn-go","description":"Ein Malroboter mit einem mehrfarbigen Pigmentverteilungssystem für alle Malaufgaben auf der Axiom.","poster":"https://samueleitorme.github.io/walle-api/img/vn-go.jpeg"},
+    {"id":5,"name":"vaq-m","description":"Ein Staubsaugerroboter mit Ziehhals an Bord der Axiom. Er ist zum Reinigen und Schrubben programmiert, neigt aber zu Niesanfällen.","poster":"https://samueleitorme.github.io/walle-api/img/vaq-m.jpeg"},
+    {"id":6,"name":"pr-t","description":"Eine Roboterfriseurin an Bord der Axiom, die beim Stylen mit modernster Schneidetechnik Smalltalk führt.","poster":"https://samueleitorme.github.io/walle-api/img/pr-t.jpeg"},
+    {"id":7,"name":"hal","description":"Eine äußerst widerstandsfähige und treue Kakerlake, die von Süßigkeiten lebt. Hal ist WALL-Es Haustier und bester Freund auf der Erde.","poster":"https://samueleitorme.github.io/walle-api/img/hal.jpeg"},
+    {"id":8,"name":"m-o","description":"Der Mikrobenvernichter M-O ist ein Reinigungsroboter, der begeistert jeden Fremdstoff beseitigt, der die Axiom erreicht.","poster":"https://samueleitorme.github.io/walle-api/img/m-o.jpeg"},
+    {"id":9,"name":"l-t","description":"Ein Lichtroboter an Bord der Axiom. L-T benötigt eine 120-Watt-Halogenlampe mit zwei Einstellungen und besitzt ein magnetisches Antigravitationsgestell.","poster":"https://samueleitorme.github.io/walle-api/img/l-t.jpeg"},
+    {"id":10,"name":"han-s","description":"Einer der vielen Massageroboter der Axiom, ausgestattet mit einem beruhigenden Display und einem ausgeglichenen Verhaltenschip.","poster":"https://samueleitorme.github.io/walle-api/img/han-s.jpeg"},
+    {"id":11,"name":"go-4","description":"Kleine Einheiten, die an ihren roten Lichtern leicht zu erkennen sind und die Sicherheit auf der Axiom überwachen.","poster":"https://samueleitorme.github.io/walle-api/img/go-4.jpeg"},
+    {"id":12,"name":"d-fib","description":"Der Defibrillatorroboter der Axiom, der über seine Paddel manchmal etwas zu viel Ladung abgibt. Oft ist „frei!“ zu hören.","poster":"https://samueleitorme.github.io/walle-api/img/d-fib.jpeg"},
+    {"id":13,"name":"brl-a","description":"Ein Regenschirmroboter, der auf der Axiom häufiger Schatten spendet, als Passagiere vor Regen zu schützen.","poster":"https://samueleitorme.github.io/walle-api/img/brl-a.jpeg"}
+  ]
+}
