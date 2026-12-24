@@ -63,6 +63,12 @@ code { font: inherit; }
 .sky { height: 400%; background: linear-gradient(0deg, #ffd48a 0, #f7b25f 9%, #e0803f 19%, #a94a3a 30%, #5f2b46 42%, #2b1a40 54%, var(--night) 66%); }
 .sun { position: absolute; left: 58%; bottom: 9%; width: min(34vw, 400px); aspect-ratio: 1; border-radius: 50%; background: #fff0c4; opacity: .8; }
 .stars { width: 100%; opacity: 0; }
+.space { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.has-3d #junk, .has-3d #ship { display: none; }
+.turn { display: none; }
+.has-3d .turn { display: inline; }
+.can-turn { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.can-turn:active { cursor: grabbing; }
 .planet { position: absolute; left: 50%; bottom: -150vmax; width: 180vmax; height: 180vmax; margin-left: -100vmax; border-radius: 50%; background: radial-gradient(circle at 60% 8%, #e8a45c, #a4562f 22%, #51263a 48%); box-shadow: 0 0 0 1.2vmax #ffbe7a33, 0 0 0 3vmax #ffbe7a1c; }
 #walle img, #eve img { position: absolute; display: block; width: auto; }
 #walle img { right: 7vw; bottom: -1%; height: min(72vh, 56vw); }

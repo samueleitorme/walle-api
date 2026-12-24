@@ -92,6 +92,7 @@ function drawScene() {
   ship.setAttribute("preserveAspectRatio", small ? "xMidYMid meet" : "xMidYMid slice");
 }
 
+let shown = 0; // avance del viaje, de 0 a 1; lo lee también la escena 3D
 const length = () => trip.offsetHeight - stage.clientHeight;
 const nearest = (p) => stops.reduce((best, s, i) => (Math.abs(p - s) < Math.abs(p - stops[best]) ? i : best), 0);
 
@@ -101,6 +102,7 @@ function render() {
   let p = clamp((scrollY - trip.offsetTop) / length());
   const current = nearest(p);
   if (calm.matches) p = stops[current]; // sin movimiento: se pasa de una escena a la siguiente
+  shown = p;
   const move = (layer, y) => { layer.style.transform = `translate3d(0,${y * H}px,0)`; };
 
   move(el.sky, 3 * clamp(p / 0.72));
@@ -153,4 +155,22 @@ export function startTrip() {
   });
   drawScene();
   render();
+  loadSpace();
+}
+
+// El 3D pesa, así que llega cuando la portada ya se ve. Mientras tanto están los dibujos SVG
+function loadSpace() {
+  if (navigator.connection?.saveData) return;
+  const load = async () => {
+    try {
+      await document.fonts.load("900 62px Unbounded"); // el nombre de la nave se pinta con esta letra
+      const { startSpace } = await import("./space.js");
+      startSpace({ trip, stage, before: el.clouds, progress: () => shown, calm });
+    } catch (error) {
+      console.warn("Sin escena 3D, se usan los dibujos:", error);
+      document.querySelector(".space")?.remove();
+    }
+  };
+  if (document.readyState === "complete") load();
+  else addEventListener("load", load, { once: true });
 }

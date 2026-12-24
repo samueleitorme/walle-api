@@ -52,12 +52,14 @@ Para cambiar de idioma, sustituye `es` por `en` o `de` en la URL.
 
 ## La web
 
-Está hecha con HTML, CSS y JavaScript, sin frameworks ni compilación. Está en español, inglés y alemán, y cada personaje tiene su propio enlace, por ejemplo [`#eve`](https://samueleitorme.github.io/walle-api/#eve).
+Está hecha con HTML, CSS y JavaScript, sin frameworks ni compilación. El espacio de la portada es una escena 3D; si el navegador no tiene WebGL, se ven dibujos en su lugar. Está en español, inglés y alemán, y cada personaje tiene su propio enlace, por ejemplo [`#eve`](https://samueleitorme.github.io/walle-api/#eve).
 
 | Archivo | Qué hace |
 | --- | --- |
 | `js/main.js` | Arranque, consola de personajes, fichas y cambio de idioma |
 | `js/trip.js` | El viaje de la portada, dibujado por capas según el scroll |
+| `js/space.js` | La escena 3D: luces, cámara y movimiento |
+| `js/ship.js`, `js/satellites.js` | La nave y los satélites, modelados por código |
 | `js/lab.js` | El probador de la API |
 | `js/copy.js` | Los botones de copiar |
 | `js/i18n.js` | Los textos en los tres idiomas |
@@ -72,5 +74,7 @@ python3 -m http.server 8000
 ## Créditos
 
 Las imágenes se han obtenido de [Wayback API Archive](https://wayback-api.archive.org/). Este es un proyecto de fans no oficial; los personajes y la propiedad intelectual de WALL·E pertenecen a sus respectivos propietarios.
+
+La nave y los satélites en 3D son diseños propios. El 3D usa [three.js](https://threejs.org/) 0.170.0, con licencia MIT, incluida en `js/vendor/`.
 
 Tipografías: [Unbounded](https://fonts.google.com/specimen/Unbounded) y [Figtree](https://fonts.google.com/specimen/Figtree), con licencia SIL Open Font License 1.1.
