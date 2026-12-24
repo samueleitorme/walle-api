@@ -1,82 +1,203 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#080b0f">
-    <meta name="description" content="WALLE·API: archivo de unidades y personajes inspirado en WALL·E.">
-    <title>WALLE·API · Archivo de unidades</title>
-    <link rel="stylesheet" href="css/style.css">
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="#inicio" aria-label="WALLE API, ir al inicio">WALLE<span>·</span>API</a>
-      <a class="repo-link" href="https://github.com/samueleitorme/walle-api" target="_blank" rel="noreferrer">GitHub</a>
-    </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WALLE·API: personajes de WALL·E en JSON</title>
+  <meta name="description" content="API gratuita con trece personajes de WALL·E en español, inglés y alemán. Sin clave ni registro.">
+  <meta name="theme-color" content="#c9653c">
+  <link rel="canonical" href="https://samueleitorme.github.io/walle-api/">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://samueleitorme.github.io/walle-api/">
+  <meta property="og:title" content="WALLE·API: personajes de WALL·E en JSON">
+  <meta property="og:description" content="Trece personajes, tres idiomas y ninguna clave.">
+  <meta property="og:image" content="https://samueleitorme.github.io/walle-api/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/cut/wall-e.webp" as="image">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#personajes" data-i18n="skip">Saltar a los personajes</a>
 
-    <main id="inicio">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-banner" aria-hidden="true"></div>
-        <div class="star-field" aria-hidden="true"></div>
-        <div class="orbit-scene" aria-hidden="true">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="unit-portrait wall-e-portrait"><img src="img/wall-e.jpeg" alt=""></div>
-          <div class="unit-portrait eve-portrait"><img src="img/eve.jpeg" alt=""></div>
-          <div class="flight-trail"></div>
+  <header class="top">
+    <a class="logo" href="#inicio">WALLE<i></i>API</a>
+    <nav aria-label="WALLE·API">
+      <a href="#personajes" data-i18n="navCrew">Personajes</a>
+      <a href="#ficha" data-i18n="navCard">Ficha</a>
+      <a href="#api" data-i18n="navApi">Probar la API</a>
+      <a href="https://github.com/samueleitorme/walle-api">GitHub</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma" data-i18n-label="langLabel">
+      <button type="button" data-lang="es" aria-label="Español" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" data-lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- El viaje: una escena fija que avanza con el scroll (js/trip.js) -->
+    <section class="trip" id="inicio">
+      <div class="stage">
+        <div class="layer sky"><i class="sun"></i></div>
+        <canvas class="layer stars"></canvas>
+        <div class="layer" id="planet"><div class="planet"></div></div>
+        <div class="layer" id="junk"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+        <div class="layer" id="ship">
+          <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="hull" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset=".55" stop-color="#c9c4dc"/><stop offset="1" stop-color="#5a4f86"/></linearGradient>
+              <linearGradient id="fire" x1="1" x2="0"><stop stop-color="#9fe3ff"/><stop offset="1" stop-color="#9fe3ff" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g transform="translate(585 270) rotate(-7) scale(.84)">
+              <path d="M70 150-170 128v66l240-8z" fill="url(#fire)"/>
+              <path d="M60 120 20 84h70l60 24zM64 184l-30 34h80l40-22z" fill="#8d83b4"/>
+              <path d="M60 120C150 96 470 92 640 128c50 11 74 24 74 34 0 16-60 34-150 42-190 17-400 10-500-20z" fill="url(#hull)"/>
+              <path d="M64 184c100 30 310 37 500 20 90-8 150-26 150-42-90 26-420 34-652 2z" fill="#3b3168"/>
+              <path d="M190 104c20-44 70-52 210-50 70 1 110 22 134 58-110-12-240-14-344-8z" fill="url(#hull)"/>
+              <path d="M280 54c10-28 40-34 104-32 34 1 52 14 60 35-54-5-110-6-164-3z" fill="#fffaf0"/>
+              <path d="M352 22V-26h8v48z" fill="#c9c4dc"/>
+              <g id="windows" fill="#ffc35c"></g>
+            </g>
+          </svg>
         </div>
-        <div class="hero-content">
-          <p class="kicker">TRANSMISIÓN DESDE EL ESPACIO · AÑO 2805</p>
-          <h1 id="hero-title">Entre estrellas,<br><em>todo puede flotar.</em></h1>
-          <p class="hero-copy">Una pequeña colección de unidades que se encuentran, se mueven y dejan una señal encendida en la inmensidad.</p>
-          <div class="hero-actions">
-            <a class="primary-button" href="#unidades">Explorar unidades</a>
-            <a class="watch-button" href="https://www.disneyplus.com/es-es/movies/wall-e-batall%C3%B3n-de-limpieza/5G1wpZC2Lb6I" target="_blank" rel="noreferrer">Ver la película en Disney+</a>
+        <div class="layer" id="clouds">
+          <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path fill="#f0b070" opacity=".5" d="M-60 330c60-70 150-60 190-20 50-90 190-90 240-10 60-40 150-20 170 40 90-10 130 60 60 90H-60z"/>
+            <path fill="#ffcf96" opacity=".55" d="M560 560c40-80 150-90 200-30 50-110 220-110 270 0 60-50 160-40 230 30v110H520c-50-40-20-100 40-110z"/>
+            <path fill="#c9603f" opacity=".75" d="M-40 640c70-70 160-60 210-10 60-80 190-70 230 10 70-30 150 0 160 60 60 0 90 50 40 70H-40z"/>
+          </svg>
+        </div>
+        <div class="layer" id="towers-far"><svg preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        <div class="layer" id="towers-mid"><svg preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        <div class="layer" id="walle"><img src="img/cut/wall-e.webp" width="600" height="600" alt="WALL·E" fetchpriority="high"></div>
+        <div class="layer" id="towers-near"><svg preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        <div class="layer" id="eve"><img src="img/cut/eve.webp" width="600" height="600" alt="EVE"></div>
+
+        <div class="say dark">
+          <h1 data-i18n="s0Title">De la Tierra a la Axiom</h1>
+          <p data-i18n="s0Text">Trece personajes de WALL·E en una API gratuita y en tres idiomas. Haz scroll para despegar.</p>
+          <a class="btn" href="#personajes" data-i18n="s0Cta">Ver personajes</a>
+        </div>
+        <div class="say">
+          <h2 data-i18n="s1Title">Un fetch y estás en órbita</h2>
+          <p data-i18n="s1Text">Sin clave, sin registro y sin servidor.</p>
+          <pre><code id="trip-code"></code></pre>
+        </div>
+        <div class="say">
+          <h2 data-i18n="s2Title">EVE ya viene de camino</h2>
+          <p id="trip-eve"></p>
+        </div>
+        <div class="say">
+          <h2 data-i18n="s3Title">Bienvenido a la Axiom</h2>
+          <p data-i18n="s3Text">A bordo te espera toda la tripulación.</p>
+          <a class="btn hot" href="#personajes" data-i18n="s3Cta">Subir a bordo</a>
+        </div>
+        <div class="route" role="group" aria-label="Etapas del viaje" data-i18n-label="routeLabel"></div>
+      </div>
+    </section>
+
+    <!-- La consola -->
+    <section class="aboard" id="personajes" aria-labelledby="crew-title">
+      <div class="wrap">
+        <p class="error" id="load-error" role="alert" hidden data-i18n="loadError">No se ha podido cargar el catálogo. Comprueba la conexión y recarga la página.</p>
+        <div class="console">
+          <div class="screen">
+            <div class="name" aria-hidden="true"><span></span></div>
+            <div class="bot"><img src="img/cut/wall-e.webp" width="600" height="600" alt=""></div>
+            <div class="glass"></div>
+            <h2 id="crew-title" data-i18n="crewTitle">Trece unidades a bordo. Elige una.</h2>
+            <p class="about" aria-live="polite"></p>
+            <pre class="read" aria-hidden="true"></pre>
+          </div>
+          <div class="deck">
+            <button type="button" class="knob" id="prev" aria-label="Personaje anterior" data-i18n-label="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+            <div class="keys" role="group" aria-label="Elegir personaje" data-i18n-label="pick"></div>
+            <button type="button" class="knob" id="next" aria-label="Personaje siguiente" data-i18n-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="archive-panel" aria-labelledby="endpoint-title">
-        <div class="panel-label"><span aria-hidden="true">◈</span> TERMINAL DE DATOS</div>
-        <div class="endpoint-row">
-          <div>
-            <h2 id="endpoint-title">Archivo de unidades recuperado</h2>
-            <p>Consulta el catálogo completo en formato JSON.</p>
+    <!-- La ficha del personaje elegido; cada una tiene su enlace (#eve, #m-o…) -->
+    <section class="band" id="ficha" aria-labelledby="card-title">
+      <div class="wrap">
+        <h2 id="card-title" data-i18n="cardTitle">Cada unidad tiene su tarjeta de embarque</h2>
+        <article class="pass">
+          <div class="photo"><img width="600" height="600" alt="" loading="lazy"></div>
+          <div class="info">
+            <span class="unit"></span>
+            <h3></h3>
+            <p></p>
+            <button type="button" class="btn ink" id="copy-link" data-i18n="copyLink">Copiar enlace a esta ficha</button>
           </div>
-          <code id="endpoint-url">/v1/es/characters.json</code>
-          <button id="copy-endpoint" type="button">Copiar endpoint</button>
-        </div>
-        <pre aria-label="Ejemplo de uso en JavaScript"><code><span class="code-muted">const</span> response = <span class="code-muted">await</span> fetch(<span class="code-string">'https://samueleitorme.github.io/walle-api/v1/es/characters.json'</span>);
-<span class="code-muted">const</span> { results } = <span class="code-muted">await</span> response.json();</code></pre>
-      </section>
+          <div class="stub">
+            <h4 data-i18n="cardJson">Lo que devuelve la API</h4>
+            <pre></pre>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <section class="documentation" aria-labelledby="docs-title">
-        <div>
-          <p class="kicker">PROTOCOLO DE ACCESO</p>
-          <h2 id="docs-title">La misma señal, tres idiomas.</h2>
-          <p>La primera versión localizada conserva el mismo formato de respuesta para que puedas cambiar de idioma sin adaptar tu código.</p>
+    <!-- El probador -->
+    <section class="lab" id="api" aria-labelledby="api-title">
+      <div class="wrap">
+        <div class="lab-head">
+          <h2 id="api-title" data-i18n="apiTitle">Prueba la API aquí mismo</h2>
+          <p data-i18n="apiText">Las tres rutas devuelven el mismo formato: solo cambia el idioma de la descripción. Puedes pasar de una a otra sin tocar tu código.</p>
         </div>
-        <ul class="routes-list" aria-label="Endpoints disponibles">
-          <li><span>ES</span><code>/v1/es/characters.json</code></li>
-          <li><span>EN</span><code>/v1/en/characters.json</code></li>
-          <li><span>DE</span><code>/v1/de/characters.json</code></li>
-        </ul>
-      </section>
-
-      <section class="units" id="unidades" aria-labelledby="units-title">
-        <div class="section-heading">
-          <div><p class="kicker">CATÁLOGO V1</p><h2 id="units-title">Unidades del archivo</h2></div>
-          <p id="unit-count" aria-live="polite">Cargando unidades…</p>
+        <form class="request" id="request">
+          <label for="endpoint">GET</label>
+          <select id="endpoint">
+            <option value="v1/es/characters.json">/v1/es/characters.json</option>
+            <option value="v1/en/characters.json">/v1/en/characters.json</option>
+            <option value="v1/de/characters.json">/v1/de/characters.json</option>
+            <option value="characters.json">/characters.json</option>
+          </select>
+          <button class="btn hot" data-i18n="send">Enviar petición</button>
+        </form>
+        <div class="panes">
+          <div class="pane">
+            <div class="pane-top">
+              <h3 data-i18n="codeTitle">Tu código</h3>
+              <div class="tabs" role="group" aria-label="Lenguaje" data-i18n-label="codeLabel">
+                <button type="button" data-code="js" aria-pressed="true">JavaScript</button>
+                <button type="button" data-code="py" aria-pressed="false">Python</button>
+                <button type="button" data-code="curl" aria-pressed="false">curl</button>
+              </div>
+            </div>
+            <pre id="snippet" tabindex="0"></pre>
+            <button type="button" class="btn" id="copy-code" data-i18n="copyCode">Copiar código</button>
+          </div>
+          <div class="pane">
+            <div class="pane-top">
+              <h3 data-i18n="resTitle">Respuesta</h3>
+              <p id="status" role="status"></p>
+            </div>
+            <pre id="response" tabindex="0"></pre>
+            <button type="button" class="btn" id="copy-url" data-i18n="copyUrl">Copiar endpoint</button>
+          </div>
         </div>
-        <div class="cards" id="character-cards" aria-live="polite" aria-busy="true"></div>
-        <p class="load-error" id="load-error" hidden>No se ha podido recuperar el archivo. Comprueba la conexión e inténtalo de nuevo.</p>
-      </section>
-    </main>
+        <p class="legacy" data-i18n="legacy">La ruta /characters.json es la original, en inglés, y se mantiene para no romper los proyectos que ya la usan.</p>
+      </div>
+    </section>
+  </main>
 
-    <footer>
-      <p>WALLE·API es un proyecto de fans no oficial. WALL·E y sus personajes pertenecen a sus respectivos propietarios.</p>
-      <p>Imágenes obtenidas de <a href="https://wayback-api.archive.org/" target="_blank" rel="noreferrer">Wayback API Archive</a>.</p>
-    </footer>
-    <script src="js/app.js"></script>
-  </body>
+  <footer>
+    <div class="wrap">
+      <div>
+        <p data-i18n="fan">Proyecto de fans no oficial. WALL·E y sus personajes pertenecen a sus respectivos propietarios.</p>
+        <p><span data-i18n="images">Imágenes de los personajes:</span> <a href="https://wayback-api.archive.org/">Wayback API Archive</a></p>
+      </div>
+      <div class="links">
+        <a href="https://github.com/samueleitorme/walle-api">GitHub</a>
+        <a href="https://www.disneyplus.com/es-es/movies/wall-e-batall%C3%B3n-de-limpieza/5G1wpZC2Lb6I" data-i18n="film">Ver la película en Disney+</a>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>

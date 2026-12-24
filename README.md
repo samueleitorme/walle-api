@@ -2,7 +2,9 @@
 
 Una API estática y pública con personajes del universo de WALL·E. No necesita autenticación ni servidor: los archivos JSON y las imágenes se sirven directamente desde GitHub Pages.
 
-Visita la [portada del proyecto](https://samueleitorme.github.io/walle-api/) para explorar el catálogo.
+[![Portada de WALLE·API: WALL·E entre torres de chatarra](img/og.jpg)](https://samueleitorme.github.io/walle-api/)
+
+Visita la [web del proyecto](https://samueleitorme.github.io/walle-api/) para viajar de la Tierra a la Axiom, explorar los personajes y probar la API desde el navegador.
 
 ## Endpoints
 
@@ -48,6 +50,27 @@ Para cambiar de idioma, sustituye `es` por `en` o `de` en la URL.
 
 `id`, `name` y `poster` se mantienen estables entre idiomas; solo cambia el texto localizado de `description`.
 
+## La web
+
+Está hecha con HTML, CSS y JavaScript, sin frameworks ni compilación. Está en español, inglés y alemán, y cada personaje tiene su propio enlace, por ejemplo [`#eve`](https://samueleitorme.github.io/walle-api/#eve).
+
+| Archivo | Qué hace |
+| --- | --- |
+| `js/main.js` | Arranque, consola de personajes, fichas y cambio de idioma |
+| `js/trip.js` | El viaje de la portada, dibujado por capas según el scroll |
+| `js/lab.js` | El probador de la API |
+| `js/copy.js` | Los botones de copiar |
+| `js/i18n.js` | Los textos en los tres idiomas |
+| `img/cut/`, `img/thumb/` | Personajes recortados sin fondo, en grande y en miniatura |
+
+Para verla en local hace falta un servidor, porque los datos se cargan con `fetch`:
+
+```sh
+python3 -m http.server 8000
+```
+
 ## Créditos
 
 Las imágenes se han obtenido de [Wayback API Archive](https://wayback-api.archive.org/). Este es un proyecto de fans no oficial; los personajes y la propiedad intelectual de WALL·E pertenecen a sus respectivos propietarios.
+
+Tipografías: [Unbounded](https://fonts.google.com/specimen/Unbounded) y [Figtree](https://fonts.google.com/specimen/Figtree), con licencia SIL Open Font License 1.1.
