@@ -2,9 +2,9 @@
 
 Una API estática y pública con personajes del universo de WALL·E. No necesita autenticación ni servidor: los archivos JSON y las imágenes se sirven directamente desde GitHub Pages.
 
-[![Portada de WALLE·API: el robot Faro en un desierto de antenas](img/og-es.jpg)](https://samueleitorme.github.io/walle-api/)
+[![Portada de WALLE·API: una consola de mando con WALL·E en la pantalla central](img/og-es.jpg)](https://samueleitorme.github.io/walle-api/)
 
-Visita la [web del proyecto](https://samueleitorme.github.io/walle-api/) para seguir a Faro hasta la estación Alba, conocer a los personajes y probar la API desde el navegador.
+Visita la [web del proyecto](https://samueleitorme.github.io/walle-api/) para ponerte a los mandos de la consola, conocer a los personajes y probar la API desde el navegador.
 
 ## Endpoints
 
@@ -64,13 +64,10 @@ node tools/build.mjs
 | --- | --- |
 | `tools/texts.mjs` | Los textos en los tres idiomas |
 | `tools/build.mjs` | La plantilla de la página |
-| `js/main.js` | La sala de correo, las postales y la cabecera |
-| `js/trip.js` | El viaje de la portada, por capas según el scroll |
-| `js/space.js` | La escena 3D: satélites y estación |
+| `js/console.js` | La consola: teclas, dial, botón de enviar, aguja y sonido |
+| `js/json.js` | Colorea las respuestas JSON |
 | `js/lab.js`, `js/copy.js` | El probador de la API y los botones de copiar |
-| `img/world/`, `models/` | Las escenas renderizadas y los modelos 3D |
 | `img/cut/`, `img/thumb/`, `img/stamp/` | Los retratos de los personajes, recortados y en pequeño |
-| `tools/art/` | Los modelos y escenas, escritos en Python para Blender |
 | `tools/og.mjs` | Las imágenes para compartir en redes |
 
 Para verla en local hace falta un servidor:
@@ -79,14 +76,10 @@ Para verla en local hace falta un servidor:
 python3 -m http.server 8000
 ```
 
-## El arte
-
-Faro, el desierto de antenas, los satélites y la estación Alba son diseños propios. Están modelados por código en `tools/art/` y se renderizaron con Blender 5 (Cycles). Para rehacerlos: `pip install bpy numpy pillow`, ejecuta la escena que quieras, por ejemplo `python tools/art/world.py near d 1 renders/near_d.png`, y convierte los renders con `images.py` y los modelos con `meshes.py`.
-
 ## Créditos
 
 Los retratos de los personajes se han obtenido de [Wayback API Archive](https://wayback-api.archive.org/). Este es un proyecto de fans no oficial, sin relación con Disney ni con Pixar; los personajes y la propiedad intelectual de WALL·E pertenecen a sus respectivos propietarios.
 
-El 3D usa [three.js](https://threejs.org/) 0.170.0, con licencia MIT, incluida en `js/vendor/`.
+La consola es un diseño propio, inspirado en la Axiom y dibujado con CSS.
 
-Tipografías: [Caprasimo](https://fonts.google.com/specimen/Caprasimo), [Figtree](https://fonts.google.com/specimen/Figtree) y [DM Mono](https://fonts.google.com/specimen/DM+Mono), con licencia SIL Open Font License 1.1.
+Tipografías: [Unbounded](https://fonts.google.com/specimen/Unbounded), [Figtree](https://fonts.google.com/specimen/Figtree) y [DM Mono](https://fonts.google.com/specimen/DM+Mono), con licencia SIL Open Font License 1.1.

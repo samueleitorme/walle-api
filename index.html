@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WALLE·API: API gratis con los personajes de WALL·E en JSON</title>
   <meta name="description" content="API gratuita con trece personajes de WALL·E en español, inglés y alemán. Sin clave ni registro: haz un fetch y recibe nombre, descripción e imagen en JSON.">
-  <meta name="theme-color" content="#d98a63">
+  <meta name="theme-color" content="#eceae4">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://samueleitorme.github.io/walle-api/">
   <link rel="alternate" hreflang="es" href="https://samueleitorme.github.io/walle-api/">
@@ -23,130 +23,83 @@
   <meta property="og:image" content="https://samueleitorme.github.io/walle-api/img/og-es.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Personajes de WALL·E, a un fetch de distancia">
+  <meta property="og:image:alt" content="Toma el mando de la API de WALL·E">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-  <style>@font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2");font-display:swap}@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"DM Mono";src:url(fonts/dm-mono.woff2) format("woff2");font-display:swap}@font-face{font-family:"Title fallback";src:local("Georgia Bold"),local("Georgia-Bold"),local("Gelasio Bold"),local("DejaVu Serif Bold");size-adjust:97%}:root{color-scheme:light;--cream:#fff3df;--paper:#f6e3c5;--ink:#2b1a33;--night:#140e28;--teal:#17605f;--deep:#10403f;--coral:#c8452a;--amber:#ffc766;--brass:#b9803c;--title:Caprasimo,"Title fallback",Georgia,serif;--mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;--side:max(5vw,20px)}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--night);color:var(--ink);font:18px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}h1,h2,h3{margin:0;font-family:var(--title);font-weight:400;line-height:1.04;letter-spacing:-.012em;text-wrap:balance}p,ul{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%}a{color:inherit}button,select{font:inherit;color:inherit}button{cursor:pointer}pre{margin:0;font:14px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:var(--mono)}summary{cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--cream)}.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.wrap{width:min(1240px,100% - 2 * var(--side));margin-inline:auto}.row{display:flex;flex-wrap:wrap;gap:12px}.skip{position:fixed;z-index:30;left:12px;top:-90px;padding:12px 18px;border-radius:10px;background:var(--cream)}.skip:focus{top:12px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 28px;border:0;border-radius:99px;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;box-shadow:inset 0 2px 0 #ffffff4d,inset 0 -4px 0 #0000002e,0 10px 22px -10px #2b1a3399;transition:transform .18s,background .18s}.btn:hover{background:#ad3820;transform:translateY(-2px)}.btn:active{transform:translateY(1px)}.btn.ghost{background:var(--cream);color:var(--ink)}.btn.ghost:hover{background:#fff}.btn.hot{background:var(--amber);color:var(--ink)}.btn.hot:hover{background:#ffd68e}.btn.small{min-height:46px;padding:6px 20px;font-size:16px}.round{flex:none;display:grid;place-items:center;width:60px;height:60px;border:0;border-radius:50%;background:var(--coral);color:#fff;box-shadow:inset 0 2px 0 #ffffff4d,inset 0 -4px 0 #0000002e,0 0 0 4px var(--brass),0 10px 20px -6px #00000080;transition:transform .18s,background .18s}.round:hover{background:#ad3820;transform:scale(1.05)}.round svg{width:24px;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}.top{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:28px;min-height:72px;padding:10px var(--side);color:var(--ink);transition:background .3s,color .3s}.top.light{color:var(--cream)}.top.light::before{content:"";position:absolute;z-index:-1;inset:0 0 -30px;background:linear-gradient(#140e28cc,#140e2800)}.top.solid::before,.top.night-bar::before{content:none}.top.night-bar{background:#170d18}.top.solid{background:var(--cream);color:var(--ink);box-shadow:0 1px 0 #2b1a3326}.logo{margin-right:auto;font:23px var(--title);text-decoration:none}.top nav{display:flex;gap:26px}.top nav a{padding:10px 0;font-weight:600;text-decoration:none}.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}.top .lang{gap:0;padding:3px;border-radius:99px;background:var(--ink)}.top .lang a{display:grid;place-items:center;min-width:44px;height:44px;padding:0;border-radius:99px;color:#fff;font-size:15px;font-weight:700}.top .lang a:hover{text-decoration:none;background:#ffffff2e}.top .lang [aria-current]{background:var(--cream);color:var(--ink)}.trip{position:relative;height:600vh;background:#efac82;color:var(--cream)}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#efac82}.layer{position:absolute;left:0;right:0;bottom:0;height:100%;will-change:transform;pointer-events:none}.sky{height:400%;background:radial-gradient(60vmax 34vmax at 84% 88.5%,#fff0c8 0,#ffdca0b3 26%,#ffcf9000 70%),linear-gradient(0deg,#ffd2a0 0,#ffcb98 8%,#f6b189 14%,#e59480 21%,#bf7384 29%,#85568a 38%,#4a3a78 48%,#261f52 59%,var(--night) 72%)}.stars{width:100%;opacity:0}.frame{position:absolute;bottom:0;left:50%;width:max(100%,177.8vh);width:max(100%,177.8svh);aspect-ratio:16 / 9;transform:translateX(-50%)}.frame > picture > img{position:absolute;inset:0;width:100%;height:100%;max-width:none}.faro{position:absolute;left:var(--d-left);top:var(--d-top);width:var(--d-width);aspect-ratio:var(--d-ratio)}.faro img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.faro img.on{opacity:1}.glow{position:absolute;left:41%;top:26%;width:110%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#ffdc9a8c,#ffbe6a38 32%,#ffb05a00 66%);transform:translate(-50%,-50%);animation:breathe 5s ease-in-out infinite}.beacon{position:absolute;left:75.15%;top:19.8%;width:5%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#ff8a66,#ff6a4a80 22%,#ff6a4a00 65%);transform:translate(-50%,-50%);animation:blink 2.6s ease-in-out infinite}@keyframes breathe{50%{opacity:.62}}@keyframes blink{0%,55%,100%{opacity:0}70%,82%{opacity:1}}.planet,.clouds{transform:translateY(-130%)}.stage:not(.ready) :is(.planet,.clouds){display:none}.planet img{position:absolute;left:50%;bottom:0;width:max(118vw,900px);max-width:none;height:auto;transform:translateX(-46%);filter:drop-shadow(0 0 26px #ff9f6bb3)}.clouds img{position:absolute;max-width:none;height:auto}.back img{left:50%;bottom:4%;width:max(116vw,1100px);transform:translateX(-50%)}.front img{left:-16vw;bottom:2%;width:max(56vw,460px)}.front img + img{left:auto;right:-14vw;bottom:62%;width:max(46vw,380px);transform:scaleX(-1)}.plane{position:absolute;z-index:3;left:0;top:0;width:clamp(96px,11.4vw,220px);height:auto;will-change:transform;pointer-events:none}.motes i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff1cf;opacity:0;animation:float 9s linear infinite}.motes i:nth-child(3n){width:3px;height:3px}.motes i:nth-child(1){left:6%;top:78%}.motes i:nth-child(2){left:14%;top:62%;animation-delay:-2s}.motes i:nth-child(3){left:23%;top:86%;animation-delay:-5s}.motes i:nth-child(4){left:31%;top:70%;animation-delay:-7s}.motes i:nth-child(5){left:39%;top:92%;animation-delay:-1s}.motes i:nth-child(6){left:46%;top:66%;animation-delay:-4s}.motes i:nth-child(7){left:53%;top:82%;animation-delay:-6s}.motes i:nth-child(8){left:58%;top:58%;animation-delay:-3s}.motes i:nth-child(9){left:71%;top:88%;animation-delay:-8s}.motes i:nth-child(10){left:79%;top:72%;animation-delay:-2.5s}.motes i:nth-child(11){left:85%;top:60%;animation-delay:-5.5s}.motes i:nth-child(12){left:91%;top:84%;animation-delay:-.5s}.motes i:nth-child(13){left:96%;top:66%;animation-delay:-6.5s}.motes i:nth-child(14){left:64%;top:74%;animation-delay:-4.5s}@keyframes float{20%,75%{opacity:.75}to{transform:translate(9vw,-13vh);opacity:0}}.space{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.still{position:absolute;right:4vw;top:50%;width:min(48vw,78vh);height:auto;opacity:0;transform:translateY(-50%)}.say{position:absolute;z-index:4;left:var(--side);top:50%;width:min(620px,100vw - 2 * var(--side));transform:translateY(-52%);opacity:0}.say.first{top:15vh;top:15svh;width:min(660px,52vw);color:var(--ink);transform:none;opacity:1}.say.off{pointer-events:none}.say.off > :not(h1){visibility:hidden}.say h1{font-size:clamp(40px,min(5.6vw,10.4vh),92px)}.say h2{font-size:clamp(36px,5vw,76px)}.say p{max-width:30em;margin-top:20px;font-size:clamp(17px,1.45vw,21px)}.first p{font-weight:500;max-width:27em}.note{max-width:610px;margin-top:24px;padding:22px 26px 24px;border-radius:22px;background:#1b1030;box-shadow:0 0 0 1px #ffffff1f,0 24px 40px -20px #000000a6}.note p{margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid #ffffff2b}.note pre{font-size:13.5px}.say:not(.first) h2{filter:drop-shadow(0 2px 16px #2b1a4d)}.routes{display:grid;gap:10px;margin-top:24px;justify-items:start}.routes li{padding:9px 18px;border-radius:99px;background:#1b1030;box-shadow:0 0 0 1px #ffffff2b;font-size:16px}.routes b{color:var(--amber);font-weight:400}.turn{display:none}.has-3d .turn{display:inline}.can-turn{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.can-turn:active{cursor:grabbing}.stops{position:absolute;z-index:5;right:max(1.4vw,6px);top:50%;display:flex;flex-direction:column-reverse;transform:translateY(-50%)}.stops button{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;font-size:15px;font-weight:700;color:var(--cream)}.stops button::after{content:"";width:14px;height:14px;border:2px solid var(--cream);border-radius:50%;background:var(--ink);transition:transform .2s}.stops [aria-current=true]::after{background:var(--amber);transform:scale(1.35)}.stops span{padding:2px 12px;border-radius:99px;background:var(--ink);opacity:0;transition:opacity .2s}.stops button:hover span,.stops button:focus-visible span{opacity:1}.room{position:relative;background:#170d18;color:var(--cream);scroll-margin-top:-77px}.room::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:22vh;background:linear-gradient(#170d1800,#170d18);pointer-events:none}.room-head{position:relative;z-index:2;padding:104px var(--side) 0;text-align:center}.room h2,.mail h2,.lab h2,.end h2{font-size:clamp(34px,4.7vw,68px)}.room-head p,.head p{margin-top:14px;font-size:20px}.room-view{--h:clamp(430px,72vh,860px);position:relative;height:var(--h);margin-top:-30px;overflow:hidden}.room-frame{position:absolute;left:50%;top:50%;width:max(118vw,calc(var(--h) * 2.05));aspect-ratio:2040 / 1148;transform:translate(-50%,-50%)}.room-frame picture img{width:100%;height:100%;max-width:none}.room-view::after{content:"";position:absolute;inset:0;background:linear-gradient(#170d18,#170d1800 26%,#170d1800 72%,#170d18);pointer-events:none}.porthole{position:absolute;left:50%;top:50%;width:28.4%;aspect-ratio:1;border-radius:50%;overflow:hidden;transform:translate(-50%,-50%);background:radial-gradient(circle at 24% 26%,#fff 0 .35%,#0000 .6%),radial-gradient(circle at 70% 18%,#fff 0 .45%,#0000 .7%),radial-gradient(circle at 82% 44%,#fff 0 .3%,#0000 .5%),radial-gradient(circle at 14% 52%,#fff 0 .3%,#0000 .5%),radial-gradient(circle at 46% 12%,#fff 0 .3%,#0000 .5%),radial-gradient(circle at 50% 118%,#ffb27a 0,#d9716a 26%,#7f4a92 52%,#33276b 78%,#211a4d);box-shadow:inset 0 0 0 3px #00000059,inset 0 10px 44px #0a0620cc}.porthole img{position:absolute;left:4%;bottom:0;width:92%;height:auto;filter:drop-shadow(0 0 26px #ffcf9a4d)}.porthole.hang img{bottom:auto;top:0}.big-name{position:absolute;z-index:2;left:0;right:0;bottom:5%;font:clamp(64px,12vw,180px)/.9 var(--title);letter-spacing:-.02em;text-align:center;text-shadow:0 6px 0 #6d2a1c,0 22px 44px #000000b3;pointer-events:none}.go .porthole img{animation:arrive .6s cubic-bezier(.2,.9,.3,1.12)}.go .big-name{animation:land .5s cubic-bezier(.2,.9,.3,1.2)}@keyframes arrive{from{transform:translateY(26%) scale(.92);opacity:0}}@keyframes land{from{transform:translateY(24px) scale(.96);opacity:0}}.desk{position:relative;z-index:2;padding-bottom:84px}.desk-top{display:flex;align-items:center;justify-content:center;gap:26px}.about{flex:0 1 620px;min-height:5.6em;display:grid;place-items:center;font-size:20px;line-height:1.45;text-align:center}.keys{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:8px;margin-top:22px;padding:12px;border-radius:22px;background:linear-gradient(#7a4830,#4a281c);box-shadow:inset 0 2px 0 #ffffff33,inset 0 0 0 3px #2a1510,0 20px 40px -16px #000}.keys button{padding:0 0 6px;border:0;border-radius:12px;overflow:hidden;background:#24130f;color:var(--cream);font-size:13px;font-weight:700;box-shadow:inset 0 7px 14px #000000b3;transition:background .15s,transform .15s}.keys button:hover{background:#3b2119}.keys button[aria-pressed=true]{background:var(--amber);color:var(--ink);box-shadow:0 0 26px #ffc76699;transform:translateY(-4px)}.keys img{width:100%;aspect-ratio:1}.keys span{display:block;white-space:nowrap}.mail{padding:clamp(64px,8vw,116px) 0;background:var(--paper)}.head{display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between;margin-bottom:38px}.head > div:first-child{max-width:760px}.rail{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--side),(100vw - 1240px) / 2);padding:10px 0 34px;scrollbar-color:var(--coral) #e3c9a2}.rail ul{display:flex;gap:30px;width:max-content;padding-inline:max(var(--side),(100vw - 1240px) / 2)}.rail li{width:min(800px,100vw - 2 * var(--side));scroll-snap-align:start;scroll-margin-top:170px}.postcard{display:grid;grid-template-columns:1.02fr 1fr;gap:34px;height:100%;padding:30px;border-radius:8px;background:#fffaf0;box-shadow:0 1px 0 #fff inset,0 24px 36px -22px #5c3a1ea6,0 2px 6px #5c3a1e2e}.stamp{--r:7px;align-self:start;padding:20px;background:#ecd2a8;mask:linear-gradient(#000 0 0) center / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat,radial-gradient(farthest-side,#000 96%,#0000) 0 0 / calc(2 * var(--r)) calc(2 * var(--r)) round}.stamp img{width:100%;height:auto}.letter{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-left:32px;border-left:2px dashed #d8b98c}.unit{font-weight:700;color:#a83a20}.letter h3{font-size:clamp(36px,4.4vw,56px)}.story{font-size:18px}.letter details{width:100%}.letter summary{padding:8px 0;font-weight:700;color:var(--teal)}.letter details pre{max-height:220px;overflow:auto;padding:14px;border-radius:10px;background:#f6e8cd;font-size:13px}.letter .btn{margin-top:auto}li:target .postcard{box-shadow:0 0 0 4px var(--coral),0 24px 36px -22px #5c3a1ea6}.lab{padding:clamp(64px,8vw,116px) 0;background:var(--teal);color:#fff}.request{display:flex;gap:10px;align-items:center;margin-bottom:20px;padding:10px 10px 10px 28px;border-radius:99px;background:var(--cream);color:var(--ink);box-shadow:0 0 0 5px var(--brass),0 24px 40px -20px #00000099}.request label{font:17px var(--mono);color:#a83a20}.request select{flex:1;height:54px;padding:0 10px;border:0;border-radius:12px;background:transparent;font:17px var(--mono)}.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.pane{display:flex;flex-direction:column;gap:16px;padding:26px;border-radius:28px;background:var(--deep);box-shadow:inset 0 0 0 1px #ffffff1a}.pane-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;min-height:50px}.pane h3{font-size:26px}.pane pre{flex:1 0 320px;height:320px;overflow:auto;border-radius:8px}.pane .btn{align-self:flex-start;background:var(--cream);color:var(--ink)}.pane .btn:hover{background:#fff}.tabs{display:flex;padding:3px;border-radius:99px;background:#0a2c2b}.tabs button{height:44px;padding:0 16px;border:0;border-radius:99px;background:none;font-weight:600}.tabs [aria-pressed=true]{background:var(--cream);color:var(--ink)}#status{font:15px var(--mono)}#status.ok::before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;border-radius:50%;background:#7be39a}#status.bad{color:#ffc1b3}.key{color:#a9e4dd}.str{color:#ffd68e}.num{color:#ffb09c}.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 60px;margin-top:clamp(60px,7vw,100px)}.faq details{border-top:1px solid #ffffff4d}.faq details:last-child{border-bottom:1px solid #ffffff4d}.faq summary{padding:18px 0;font-size:20px;font-weight:700}.faq details p{max-width:60ch;padding:0 0 22px}footer{position:relative;overflow:hidden;background:linear-gradient(#17152f,#2c2450 34%,#4a3568 60%,#0f0b1d 86%);color:var(--cream)}.night{position:absolute;left:0;right:0;bottom:0;height:100%;background:radial-gradient(circle at 12% 14%,#fff 0 1.3px,#0000 2px) 0 0 / 397px 283px,radial-gradient(circle at 60% 40%,#ffdcae 0 1px,#0000 1.8px) 0 0 / 311px 367px,radial-gradient(circle at 31% 72%,#c9d2ff 0 .8px,#0000 1.6px) 0 0 / 229px 251px,radial-gradient(circle at 83% 22%,#fff 0 .7px,#0000 1.4px) 0 0 / 173px 211px}.night .ground{position:absolute;left:50%;bottom:0;width:max(100%,900px);max-width:none;height:auto;transform:translateX(-50%)}.end{position:relative;padding:clamp(80px,9vw,130px) 0 max(34vw,330px)}.end h2{max-width:13em}.end p{margin:16px 0 26px;font-size:20px}.legal{position:relative;display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between;padding:18px 0 26px;font-size:15px}footer::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(#0f0b1d00,#0f0b1de6 50%,#0f0b1d)}.legal{z-index:1}.lost{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(#bf7384,#ffd2a0);text-align:center}.lost img{width:260px;height:auto;margin:0 auto 10px}.lost h1{max-width:12em;margin:0 auto 14px;font-size:clamp(34px,6vw,64px)}.lost .row{justify-content:center;margin-top:26px}@media (max-width:1000px){.top nav:not(.lang){display:none}.keys{display:flex;overflow-x:auto;scroll-snap-type:x proximity}.keys button{flex:0 0 76px;scroll-snap-align:center}.panes,.faq{grid-template-columns:minmax(0,1fr)}}@media (max-aspect-ratio:4/5){.frame{width:max(100%,56.25vh);width:max(100%,56.25svh);aspect-ratio:9 / 16}.faro{left:var(--m-left);top:var(--m-top);width:var(--m-width);aspect-ratio:var(--m-ratio)}.beacon{display:none}.say,.say.first{top:88px;width:min(620px,100vw - 2 * var(--side));transform:none}.sky{background:radial-gradient(70vmax 30vmax at 74% 87%,#fff0c8 0,#ffdca0b3 26%,#ffcf9000 70%),linear-gradient(0deg,#ffd2a0 0,#ffcb98 10%,#f6b189 17%,#e59480 25%,#bf7384 32%,#85568a 40%,#4a3a78 49%,#261f52 59%,var(--night) 72%)}.planet img{width:190vw}.still{right:50%;top:auto;bottom:4vh;width:min(92vw,50vh);transform:translateX(50%)}}@media (max-width:640px){.night .ground{transform:translateX(-66%)}body{font-size:17px}.say h1{font-size:clamp(33px,9.6vw,44px)}.say p{margin-top:14px}.note{padding:16px 18px}.note p{margin:0 0 12px;padding-bottom:12px}.say .note pre{font-size:12.5px}.first .row{gap:10px}.first .btn{min-height:48px;padding:6px 20px;font-size:16px}.stops{right:0;top:auto;bottom:10px;transform:none}.room-head{padding-top:96px}.room-view{--h:430px;margin-top:-10px}.room-frame{width:1180px}.big-name{font-size:min(21vw,104px)}.desk-top{display:grid;grid-template-columns:1fr 1fr;gap:18px;justify-items:center}.about{grid-column:1 / -1;min-height:7.4em;font-size:18px}.desk-top .round:first-child{grid-row:2;justify-self:end}.desk-top .round:last-child{grid-row:2;justify-self:start}.postcard{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px}.letter{padding:20px 0 0;border-left:0;border-top:2px dashed #d8b98c}.rail li{scroll-margin-top:90px}.request{flex-wrap:wrap;padding:14px;border-radius:28px}.request label{padding-left:8px}.request select{flex:1 1 60%;padding:0 4px;font-size:16px}.request .btn{width:100%}.pane{padding:18px;border-radius:24px}.tabs button{padding:0 12px}.pane pre{font-size:13px}}@media (max-height:560px) and (min-aspect-ratio:4/5){.say{top:57%;width:min(560px,58vw)}.say.first{top:78px}.say h2{font-size:32px}.routes{gap:6px;margin-top:12px}.routes li{padding:5px 14px;font-size:14px}.say p{max-width:44vw;margin-top:10px;font-size:16px}.room-head{padding-top:88px}.note{margin-top:12px;padding:12px 18px}.note pre{font-size:12px;line-height:1.45}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;transition:none !important}}@media (scripting:none){.trip{height:auto}.stage{position:relative}.say:not(.first),.stops,.plane,.desk,.planet,.clouds{display:none}}</style>
+  <link rel="preload" href="img/cut/wall-e.webp" as="image" fetchpriority="high">
+  <style>@font-face{font-family:Unbounded;src:url(fonts/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"DM Mono";src:url(fonts/dm-mono.woff2) format("woff2");font-display:swap}@font-face{font-family:"Title fallback";src:local("Arial Black"),local("Arial Bold"),local("Liberation Sans Bold");size-adjust:112%}:root{color-scheme:light;--shell:#f1efe9;--shade:#d3d2ce;--ink:#14213a;--blue:#0a55cf;--deep:#072a78;--night:#061a4a;--red:#d31f2b;--yellow:#ffc928;--title:Unbounded,"Title fallback",Arial,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;--side:max(3.4vw,16px)}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--shell);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}h1,h2,h3{margin:0;font-family:var(--title);font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}p,ul{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%;height:auto}a{color:inherit}button,select,input{font:inherit;color:inherit}button,summary{cursor:pointer}pre{margin:0;font:14px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.wrap{width:min(1320px,100% - 2 * var(--side));margin-inline:auto}.row{display:flex;flex-wrap:wrap;gap:12px}.skip{position:fixed;z-index:30;left:12px;top:-90px;padding:12px 18px;border-radius:10px;background:#fff}.skip:focus{top:12px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 22px;border:0;border-radius:12px;background:linear-gradient(#fff,#dfded9);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:inset 0 1px 0 #fff,0 3px 0 #a9a8a3,0 7px 12px -4px #0006;transition:transform .1s,box-shadow .1s}.btn:hover{background:#fff}.btn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff,0 0 0 #a9a8a3}.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;min-height:68px;padding:8px var(--side);background:linear-gradient(#fbfaf7,#ebe9e3);box-shadow:0 1px 0 #b9b8b3,0 6px 14px -8px #0005}.logo{display:flex;align-items:center;gap:7px;margin-right:auto;font:800 19px var(--title);text-decoration:none}.logo i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--red)}.top nav{display:flex;gap:26px}.top nav a{padding:10px 0;font-weight:600;text-decoration:none}.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}.top .lang{gap:0;padding:4px;border-radius:14px;background:#c9c8c3;box-shadow:inset 0 2px 5px #0004}.top .lang a{display:grid;place-items:center;min-width:46px;height:44px;padding:0;border-radius:10px;font-size:15px;font-weight:700}.top .lang a:hover{text-decoration:none;background:#ffffff80}.top .lang [aria-current]{background:linear-gradient(#fff,#e4e3de);box-shadow:0 2px 4px #0005}.bridge{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:640px;height:calc(100vh - 68px);height:calc(100svh - 68px);max-height:1100px;overflow:hidden;background:radial-gradient(90% 70% at 50% 0,#fff,#e9e7e1 60%,#cfcec9)}.screens{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr) minmax(0,1fr);padding:26px 0 20px;perspective:105vw}.screen{position:relative;overflow:hidden;color:#fff;background:radial-gradient(90% 90% at 50% 40%,#1470ea,var(--blue) 45%,var(--deep));box-shadow:0 0 0 7px #0b1220,0 0 0 15px #f8f7f3,0 0 0 17px #b3b2ad,0 22px 30px -6px #0007}.screen::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(112deg,#ffffff30 0 17%,#fff0 17.2% 23%,#ffffff17 23.2% 28%,#fff0 28.2%),repeating-linear-gradient(#0000 0 3px,#00103012 3px 4px);box-shadow:inset 0 0 60px #00113d99;pointer-events:none}.brief,.data{z-index:0;padding:clamp(20px,2.2vw,38px)}.brief{margin-left:-14px;padding-left:calc(var(--side) + 18px);border-radius:0 30px 34px 0;transform:rotateY(17deg);transform-origin:right;background:linear-gradient(150deg,#0c3f9f,var(--night))}.data{margin-right:-14px;padding-right:calc(var(--side) + 14px);border-radius:30px 0 0 34px;transform:rotateY(-17deg);transform-origin:left;background:linear-gradient(210deg,#0c3f9f,var(--night))}.view{z-index:1;margin:0 34px;border-radius:44px 44px 60px 60px / 30px 30px 40px 40px}.brief{display:flex;flex-direction:column;justify-content:center;gap:20px}.brief h1{font-size:clamp(25px,2.25vw,44px);hyphens:manual}.brief p{font-size:clamp(16px,1.25vw,21px)}.data{display:flex;flex-direction:column;gap:12px}.data h2{font-size:20px}.data .line{font:14px var(--mono);overflow-wrap:anywhere}.data .line b{padding:3px 7px;border-radius:6px;background:var(--yellow);color:var(--ink);font-weight:400}.data pre{flex:1;overflow:auto;font-size:13.5px;scrollbar-width:thin;scrollbar-color:#6f9cf0 #0000}.data.typing pre{animation:scan .45s steps(9)}@keyframes scan{from{clip-path:inset(0 0 100%)}}.view .big{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:7%;container-type:inline-size;font:900 20px/1 var(--title);letter-spacing:-.055em;white-space:nowrap}.view .big span{font-size:calc(var(--fit,21) * 1cqw)}.view img{position:absolute;left:50%;bottom:0;height:94%;width:auto;max-width:none;transform:translateX(-50%)}.view.hang img{bottom:auto;top:0}.view .about{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;max-width:660px;margin-inline:auto;padding:12px 20px;border-radius:16px;background:#051640e8;font-size:17px;line-height:1.4;text-align:center;text-wrap:balance}.view.go img{animation:come .45s cubic-bezier(.2,.9,.3,1.1)}.view.go .big span{animation:flash .45s}@keyframes come{from{transform:translateX(calc(-50% + var(--way,1) * 90px));opacity:0}}@keyframes flash{from{opacity:0;transform:scale(1.08)}}.deck{position:relative;z-index:2;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto auto;gap:16px clamp(10px,1.3vw,24px);align-items:center;padding:24px max(var(--side),(100vw - 1500px) / 2) 26px;background:linear-gradient(#fdfcfa,#e3e2dc 22%,#c9c8c3);border-radius:50% 50% 0 0 / 26px 26px 0 0;box-shadow:inset 0 2px 0 #fff,0 -12px 26px -12px #0006}.deck::before{content:"";position:absolute;left:12%;right:12%;top:9px;height:4px;border-radius:4px;background:var(--blue);box-shadow:0 0 12px #3b8bff}.dial{position:relative;width:132px;height:132px}.dial svg{position:absolute;inset:0;stroke:#55617a;stroke-width:2}.cap{position:absolute;inset:15px;border-radius:50%;background:conic-gradient(from 20deg,#fff,#c3c2bd,#f7f6f2,#b9b8b3,#fff,#c3c2bd,#fff);box-shadow:inset 0 0 0 9px #edece7,inset 0 0 0 10px #aaa9a4,0 8px 14px -2px #0008,0 2px 3px #0005;transform:rotate(var(--turn,-150deg));transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.cap::after{content:"";position:absolute;left:50%;top:5px;width:8px;height:24px;margin-left:-4px;border-radius:4px;background:var(--red)}.dial input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.dial:has(:focus-visible) .cap{outline:3px solid var(--ink);outline-offset:6px}.keys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;padding:11px;border-radius:20px;background:#2a3040;box-shadow:inset 0 4px 9px #000a,0 1px 0 #fff}.keys button{position:relative;display:grid;justify-items:center;align-content:end;height:72px;padding:0 2px 5px;border:0;border-radius:12px;background:linear-gradient(#fff,#dddcd7);font-size:13px;font-weight:700;line-height:1.3;box-shadow:inset 0 1px 0 #fff,0 4px 0 #8f8e8a,0 7px 8px #0008;transition:transform .1s,box-shadow .1s,background .15s}.keys button:hover{background:#fff}.keys button:active,.keys [aria-pressed=true]{transform:translateY(4px);box-shadow:inset 0 1px 0 #fff,0 0 0 #8f8e8a}.keys [aria-pressed=true],.keys [aria-pressed=true]:hover{background:linear-gradient(#ffe07a,var(--yellow));box-shadow:0 0 20px #ffc928b3}.keys img{width:48px;height:48px}.keys span{white-space:nowrap}.keys svg{width:26px;margin:11px 0;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.step{display:grid;place-items:center;width:54px;height:84px;border:0;border-radius:18px;background:linear-gradient(#3275ea,var(--blue));color:#fff;box-shadow:inset 0 2px 0 #ffffff59,0 5px 0 var(--deep),0 10px 14px -2px #0007;transition:transform .1s,box-shadow .1s}.step:hover{background:#2f74ec}.step:active{transform:translateY(5px);box-shadow:inset 0 2px 0 #ffffff59,0 0 0 var(--deep)}.step svg{width:24px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.gauge{width:132px;text-align:center;font-size:13px;font-weight:600;line-height:1.2}.gauge svg{display:block;width:100%;padding:8px 8px 4px;border-radius:70px 70px 14px 14px;background:#fff;box-shadow:0 0 0 4px #8d8f93,inset 0 6px 14px #0003,0 6px 10px #0004}.gauge path{fill:none;stroke:#55617a;stroke-width:2}.gauge .arc{stroke:#c9ced8;stroke-width:3}.gauge .needle{stroke:var(--red);stroke-width:3.5;stroke-linecap:round;transform-origin:60px 64px;transform:rotate(var(--ms,-75deg));transition:transform .6s cubic-bezier(.3,1.6,.5,1)}.gauge p{margin:9px 0 0}.sound{display:flex;align-items:center;justify-content:center;gap:8px;min-height:34px;cursor:pointer}.sound input{position:absolute;opacity:0}.sound i{width:40px;height:22px;border-radius:12px;background:#7b7f88;box-shadow:inset 0 2px 4px #0007}.sound i::after{content:"";display:block;width:18px;height:18px;margin:2px;border-radius:50%;background:#fff;transition:transform .15s}.sound :checked + i{background:var(--blue)}.sound :checked + i::after{transform:translateX(18px)}.sound :focus-visible + i{outline:3px solid var(--ink);outline-offset:3px}.fire{width:146px;text-align:center}.fire button{width:124px;height:124px;border:0;border-radius:50%;background:radial-gradient(circle at 38% 26%,#ff8c8c 0,#e8303b 30%,var(--red) 55%,#a50f1a);color:#fff;font:800 17px var(--title);box-shadow:0 0 0 8px #f7f6f2,0 0 0 10px #a5a4a0,inset 0 -9px 14px #7a000a99,0 16px 20px #0007;transition:transform .1s,box-shadow .1s}.fire button:hover{filter:brightness(1.07)}.fire button:active{transform:scale(.95);box-shadow:0 0 0 8px #f7f6f2,0 0 0 10px #a5a4a0,inset 0 6px 14px #7a000acc}.fire p{margin-top:15px;font-size:14px;font-weight:700;line-height:1.25}.fire p::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:50%;background:#8b8f98;box-shadow:inset 0 1px 2px #0008}.fire .ok::before{background:#1fbf5c;box-shadow:0 0 9px #1fbf5c}.fire .busy::before{background:var(--yellow);box-shadow:0 0 9px var(--yellow)}.fire .bad::before{background:var(--red);box-shadow:0 0 9px var(--red)}.crew,.lab,.manual{padding:clamp(56px,7vw,104px) 0}.head{max-width:800px;margin-bottom:40px}.crew h2,.lab h2,.manual h2,.end h2{font-size:clamp(27px,3.7vw,54px)}.head p{margin-top:16px;font-size:19px}.crew{background:var(--yellow)}.crew ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.crew article{display:flex;flex-direction:column;height:100%;padding:12px;border-radius:28px;background:var(--shell);box-shadow:inset 0 2px 0 #fff,0 4px 0 #b88a00,0 18px 24px -14px #6b5000}.crew img{width:100%;border-radius:18px;box-shadow:0 0 0 4px #0b1220}.file{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:18px 8px 6px}.unit{font-size:14px;font-weight:600;color:#4a556b}.file h3{font-size:25px}.file details{width:100%;margin-top:auto}.file summary{padding:8px 0;font-weight:700;color:#0a47b0}.file pre{max-height:230px;overflow:auto;padding:12px;border-radius:12px;background:var(--night);color:#fff;font-size:12.5px}.crew li:first-child{grid-area:span 2 / span 2}.crew li:first-child img{flex:1 0 0;min-height:380px;object-fit:cover}.crew li:first-child .file{flex:none;padding:24px 14px 10px}.crew li:first-child h3{font-size:clamp(30px,4.4vw,62px)}.crew li:first-child .story{font-size:20px;max-width:32em}.crew li:target article{box-shadow:0 0 0 5px var(--red),0 18px 24px -14px #6b5000}.lab{background:var(--red);color:#fff}.request{display:flex;gap:10px;align-items:center;margin-bottom:20px;padding:12px 12px 12px 26px;border-radius:24px;background:linear-gradient(#fbfaf7,#dcdbd6);color:var(--ink);box-shadow:inset 0 2px 0 #fff,0 5px 0 #8d1019,0 20px 26px -14px #4a0006}.request label{font:17px var(--mono);color:#a1121d}.request select{flex:1;height:54px;padding:0 14px;border:0;border-radius:14px;background:#fff;font:17px var(--mono);box-shadow:inset 0 3px 7px #0003}.request .btn{min-height:54px;padding:8px 34px;background:linear-gradient(#ffe07a,var(--yellow));box-shadow:inset 0 1px 0 #fff,0 4px 0 #a97f00,0 8px 12px -2px #0005}.panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.pane{display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:28px;background:linear-gradient(#0b3890,var(--night));box-shadow:0 0 0 6px #0b1220,0 0 0 12px var(--shell),0 20px 26px -6px #4a0006;margin:12px}.pane-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;min-height:50px}.pane h3{font-size:19px}.pane pre{height:330px;overflow:auto}.pane .btn{align-self:flex-start}.tabs{display:flex;padding:3px;border-radius:13px;background:#04102f}.tabs button{height:44px;padding:0 15px;border:0;border-radius:10px;background:none;font-weight:600}.tabs [aria-pressed=true]{background:var(--yellow);color:var(--ink)}#status{font:15px var(--mono)}#status.ok::before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;border-radius:50%;background:#5fe58e}#status.bad{color:#ffc4c4}.key{color:#9fd0ff}.str{color:#ffe089}.num{color:#ffb3a8}.manual{background:var(--shell)}.manual .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px 60px}.manual details{border-top:2px solid var(--ink)}.manual details:last-child{border-bottom:2px solid var(--ink)}.manual summary{padding:19px 0;font-size:20px;font-weight:700}.manual details p{max-width:60ch;padding-bottom:22px}footer{padding:clamp(64px,8vw,120px) 0 28px;background:radial-gradient(90% 130% at 50% 0,#1470ea,var(--blue) 40%,var(--night));color:#fff}.end p{margin:16px 0 26px;font-size:20px}.legal{display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between;margin-top:clamp(60px,8vw,120px);font-size:15px}.lost{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(#1470ea,var(--blue) 45%,var(--night));color:#fff;text-align:center}.lost h1{margin-bottom:14px;font-size:clamp(34px,7vw,80px)}.lost .row{justify-content:center;margin-top:26px}@media (max-width:1240px){.crew ul{grid-template-columns:repeat(3,minmax(0,1fr))}.crew li:first-child{grid-area:auto / 1 / auto / -1}.crew li:first-child img{flex:none;height:420px}}@media (min-width:1001px) and (max-width:1180px){.dial{display:none}.deck{grid-template-columns:auto minmax(0,1fr) auto auto auto}}@media (max-width:1000px){.top nav:not(.lang){display:none}.bridge{height:auto;max-height:none;min-height:0;grid-template-rows:auto}.screens{display:contents}.brief{order:1;margin:0;padding:26px var(--side) 4px;border-radius:0;transform:none;background:none;color:var(--ink);box-shadow:none;gap:10px}.brief::after{content:none}.brief h1{font-size:clamp(26px,5.4vw,48px)}.view{order:2;height:clamp(400px,112vw,680px);margin:28px calc(var(--side) + 12px) 24px;border-radius:34px}.deck{order:3;grid-template-columns:auto minmax(0,1fr) auto auto;padding-top:28px}.keys{order:-1;grid-column:1 / -1}.step{display:none}.fire{grid-column:4}.data{order:4;min-height:340px;margin:0;padding:30px var(--side);border-radius:0;transform:none;box-shadow:inset 0 7px 0 #0b1220}.panes,.manual .wrap{grid-template-columns:minmax(0,1fr)}}@media (max-width:360px){.top{gap:10px}.logo{font-size:16px;gap:5px}.top .lang a{min-width:40px}}@media (max-width:640px){.view{height:430px}.view img{height:80%;bottom:74px}.view .big{align-items:start;padding:26px 0 0}.view .about{left:0;right:0;bottom:0;border-radius:0;padding:14px 18px;min-height:100px;display:grid;place-items:center;font-size:16px}.keys{justify-self:stretch;display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:13px 13px 17px;scrollbar-width:none}.keys button{flex:0 0 72px;scroll-snap-align:center}.deck{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px;justify-items:center}.dial{width:104px;height:104px}.cap{inset:12px}.gauge{width:104px}.fire{grid-column:3;width:auto}.fire button{width:96px;height:96px;font-size:14px;box-shadow:0 0 0 6px #f7f6f2,0 0 0 8px #a5a4a0,inset 0 -9px 14px #7a000a99,0 12px 16px #0007}.crew ul{grid-template-columns:minmax(0,1fr)}.crew li:first-child img{height:auto;min-height:0;aspect-ratio:1}.crew li:first-child .file{padding:18px 8px 6px}.crew li:first-child .story{font-size:17px}.request{flex-wrap:wrap;padding:14px}.request select{flex:1 1 60%;padding:0 6px;font-size:16px}.request .btn{width:100%}.pane{padding:18px}.pane pre{font-size:13px}.tabs button{padding:0 11px}}@media (min-width:1001px) and (max-height:720px){.bridge{min-height:560px}.deck{padding-block:18px 14px}.dial,.gauge{zoom:.86}.fire button{width:100px;height:100px;font-size:14px}.keys button{height:58px}.keys img{width:36px;height:36px}.keys svg{width:22px;margin:7px 0}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;transition:none !important}}@media (scripting:none){.deck{display:none}}</style>
   <script type="module" src="js/main.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://samueleitorme.github.io/walle-api/#website","url":"https://samueleitorme.github.io/walle-api/","name":"WALLE·API","inLanguage":["es","en","de"]},{"@type":"WebAPI","@id":"https://samueleitorme.github.io/walle-api/#api","name":"WALLE·API","description":"API gratuita con trece personajes de WALL·E en español, inglés y alemán. Sin clave ni registro: haz un fetch y recibe nombre, descripción e imagen en JSON.","url":"https://samueleitorme.github.io/walle-api/","documentation":"https://github.com/samueleitorme/walle-api#readme","isAccessibleForFree":true,"inLanguage":"es","potentialAction":{"@type":"ConsumeAction","target":{"@type":"EntryPoint","urlTemplate":"https://samueleitorme.github.io/walle-api/v1/{lang}/characters.json","httpMethod":"GET","contentType":"application/json"}}},{"@type":"ItemList","name":"Trece personajes en la sala de correo","numberOfItems":13,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://samueleitorme.github.io/walle-api/#wall-e","name":"WALL·E","image":"https://samueleitorme.github.io/walle-api/img/wall-e.jpeg"},{"@type":"ListItem","position":2,"url":"https://samueleitorme.github.io/walle-api/#eve","name":"EVE","image":"https://samueleitorme.github.io/walle-api/img/eve.jpeg"},{"@type":"ListItem","position":3,"url":"https://samueleitorme.github.io/walle-api/#auto","name":"AUTO","image":"https://samueleitorme.github.io/walle-api/img/auto.jpeg"},{"@type":"ListItem","position":4,"url":"https://samueleitorme.github.io/walle-api/#vn-go","name":"VN-GO","image":"https://samueleitorme.github.io/walle-api/img/vn-go.jpeg"},{"@type":"ListItem","position":5,"url":"https://samueleitorme.github.io/walle-api/#vaq-m","name":"VAQ-M","image":"https://samueleitorme.github.io/walle-api/img/vaq-m.jpeg"},{"@type":"ListItem","position":6,"url":"https://samueleitorme.github.io/walle-api/#pr-t","name":"PR-T","image":"https://samueleitorme.github.io/walle-api/img/pr-t.jpeg"},{"@type":"ListItem","position":7,"url":"https://samueleitorme.github.io/walle-api/#hal","name":"HAL","image":"https://samueleitorme.github.io/walle-api/img/hal.jpeg"},{"@type":"ListItem","position":8,"url":"https://samueleitorme.github.io/walle-api/#m-o","name":"M-O","image":"https://samueleitorme.github.io/walle-api/img/m-o.jpeg"},{"@type":"ListItem","position":9,"url":"https://samueleitorme.github.io/walle-api/#l-t","name":"L-T","image":"https://samueleitorme.github.io/walle-api/img/l-t.jpeg"},{"@type":"ListItem","position":10,"url":"https://samueleitorme.github.io/walle-api/#han-s","name":"HAN-S","image":"https://samueleitorme.github.io/walle-api/img/han-s.jpeg"},{"@type":"ListItem","position":11,"url":"https://samueleitorme.github.io/walle-api/#go-4","name":"GO-4","image":"https://samueleitorme.github.io/walle-api/img/go-4.jpeg"},{"@type":"ListItem","position":12,"url":"https://samueleitorme.github.io/walle-api/#d-fib","name":"D-FIB","image":"https://samueleitorme.github.io/walle-api/img/d-fib.jpeg"},{"@type":"ListItem","position":13,"url":"https://samueleitorme.github.io/walle-api/#brl-a","name":"BRL-A","image":"https://samueleitorme.github.io/walle-api/img/brl-a.jpeg"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://samueleitorme.github.io/walle-api/#website","url":"https://samueleitorme.github.io/walle-api/","name":"WALLE·API","inLanguage":["es","en","de"]},{"@type":"WebAPI","@id":"https://samueleitorme.github.io/walle-api/#api","name":"WALLE·API","description":"API gratuita con trece personajes de WALL·E en español, inglés y alemán. Sin clave ni registro: haz un fetch y recibe nombre, descripción e imagen en JSON.","url":"https://samueleitorme.github.io/walle-api/","documentation":"https://github.com/samueleitorme/walle-api#readme","isAccessibleForFree":true,"inLanguage":"es","potentialAction":{"@type":"ConsumeAction","target":{"@type":"EntryPoint","urlTemplate":"https://samueleitorme.github.io/walle-api/v1/{lang}/characters.json","httpMethod":"GET","contentType":"application/json"}}},{"@type":"ItemList","name":"Trece personajes a bordo","numberOfItems":13,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://samueleitorme.github.io/walle-api/#wall-e","name":"WALL·E","image":"https://samueleitorme.github.io/walle-api/img/wall-e.jpeg"},{"@type":"ListItem","position":2,"url":"https://samueleitorme.github.io/walle-api/#eve","name":"EVE","image":"https://samueleitorme.github.io/walle-api/img/eve.jpeg"},{"@type":"ListItem","position":3,"url":"https://samueleitorme.github.io/walle-api/#auto","name":"AUTO","image":"https://samueleitorme.github.io/walle-api/img/auto.jpeg"},{"@type":"ListItem","position":4,"url":"https://samueleitorme.github.io/walle-api/#vn-go","name":"VN-GO","image":"https://samueleitorme.github.io/walle-api/img/vn-go.jpeg"},{"@type":"ListItem","position":5,"url":"https://samueleitorme.github.io/walle-api/#vaq-m","name":"VAQ-M","image":"https://samueleitorme.github.io/walle-api/img/vaq-m.jpeg"},{"@type":"ListItem","position":6,"url":"https://samueleitorme.github.io/walle-api/#pr-t","name":"PR-T","image":"https://samueleitorme.github.io/walle-api/img/pr-t.jpeg"},{"@type":"ListItem","position":7,"url":"https://samueleitorme.github.io/walle-api/#hal","name":"HAL","image":"https://samueleitorme.github.io/walle-api/img/hal.jpeg"},{"@type":"ListItem","position":8,"url":"https://samueleitorme.github.io/walle-api/#m-o","name":"M-O","image":"https://samueleitorme.github.io/walle-api/img/m-o.jpeg"},{"@type":"ListItem","position":9,"url":"https://samueleitorme.github.io/walle-api/#l-t","name":"L-T","image":"https://samueleitorme.github.io/walle-api/img/l-t.jpeg"},{"@type":"ListItem","position":10,"url":"https://samueleitorme.github.io/walle-api/#han-s","name":"HAN-S","image":"https://samueleitorme.github.io/walle-api/img/han-s.jpeg"},{"@type":"ListItem","position":11,"url":"https://samueleitorme.github.io/walle-api/#go-4","name":"GO-4","image":"https://samueleitorme.github.io/walle-api/img/go-4.jpeg"},{"@type":"ListItem","position":12,"url":"https://samueleitorme.github.io/walle-api/#d-fib","name":"D-FIB","image":"https://samueleitorme.github.io/walle-api/img/d-fib.jpeg"},{"@type":"ListItem","position":13,"url":"https://samueleitorme.github.io/walle-api/#brl-a","name":"BRL-A","image":"https://samueleitorme.github.io/walle-api/img/brl-a.jpeg"}]}]}</script>
 </head>
-<body data-base="" data-copied="Copiado" data-copy-failed="No se pudo copiar" data-sending="Enviando…" data-failed="La petición ha fallado">
+<body data-base="" data-copied="Copiado" data-copy-failed="No se pudo copiar" data-ready="Listo para enviar" data-sending="Enviando…" data-failed="La petición ha fallado">
   <a class="skip" href="#personajes">Saltar a los personajes</a>
 
   <header class="top">
-    <a class="logo" href="#inicio">WALLE·API</a>
+    <a class="logo" href="#puente">WALLE<i></i>API</a>
     <nav aria-label="Secciones">
       <a href="#personajes">Personajes</a>
-      <a href="#postales">Postales</a>
       <a href="#api">Probar la API</a>
+      <a href="#manual">Manual</a>
       <a href="https://github.com/samueleitorme/walle-api">GitHub</a>
     </nav>
     <nav class="lang" aria-label="Idioma"><a href="./" hreflang="es" lang="es" title="Español" aria-current="page"><span aria-hidden="true">ES</span><span class="hide">Español</span></a><a href="en/" hreflang="en" lang="en" title="English"><span aria-hidden="true">EN</span><span class="hide">English</span></a><a href="de/" hreflang="de" lang="de" title="Deutsch"><span aria-hidden="true">DE</span><span class="hide">Deutsch</span></a></nav>
   </header>
 
   <main>
-    <section class="trip" id="inicio" aria-label="Personajes de WALL·E, a un fetch de distancia">
-      <div class="stage">
-        <div class="layer sky"></div>
-        <canvas class="layer stars" aria-hidden="true"></canvas>
-        <div class="layer planet"><img src="img/world/planet.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async"></div>
-        <div class="layer clouds back"><img src="img/world/clouds.webp" width="1800" height="820" alt="" loading="lazy" decoding="async"></div>
-        <div class="layer ground far"><div class="frame"><picture>
-              <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="img/world/far-m-540.avif 540w, img/world/far-m-1080.avif 1080w" sizes="max(100vw, 56.25svh)">
-              <source media="(max-aspect-ratio: 4/5)" srcset="img/world/far-m-540.webp 540w, img/world/far-m-1080.webp 1080w" sizes="max(100vw, 56.25svh)">
-              <source type="image/avif" srcset="img/world/far-d-1200.avif 1200w, img/world/far-d-2400.avif 2400w" sizes="max(100vw, 177.8svh)">
-              <img src="img/world/far-d-1200.webp" srcset="img/world/far-d-1200.webp 1200w, img/world/far-d-2400.webp 2400w" sizes="max(100vw, 177.8svh)" width="2400" height="1350" alt="" decoding="async">
-            </picture></div></div>
-        <div class="layer ground mid"><div class="frame"><picture>
-              <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="img/world/mid-m-540.avif 540w, img/world/mid-m-1080.avif 1080w" sizes="max(100vw, 56.25svh)">
-              <source media="(max-aspect-ratio: 4/5)" srcset="img/world/mid-m-540.webp 540w, img/world/mid-m-1080.webp 1080w" sizes="max(100vw, 56.25svh)">
-              <source type="image/avif" srcset="img/world/mid-d-1200.avif 1200w, img/world/mid-d-2400.avif 2400w" sizes="max(100vw, 177.8svh)">
-              <img src="img/world/mid-d-1200.webp" srcset="img/world/mid-d-1200.webp 1200w, img/world/mid-d-2400.webp 2400w" sizes="max(100vw, 177.8svh)" width="2400" height="1350" alt="" decoding="async">
-            </picture><i class="beacon"></i></div></div>
-        <div class="layer ground near"><div class="frame"><picture>
-              <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="img/world/near-m-540.avif 540w, img/world/near-m-1080.avif 1080w" sizes="max(100vw, 56.25svh)">
-              <source media="(max-aspect-ratio: 4/5)" srcset="img/world/near-m-540.webp 540w, img/world/near-m-1080.webp 1080w" sizes="max(100vw, 56.25svh)">
-              <source type="image/avif" srcset="img/world/near-d-1200.avif 1200w, img/world/near-d-2400.avif 2400w" sizes="max(100vw, 177.8svh)">
-              <img src="img/world/near-d-1200.webp" srcset="img/world/near-d-1200.webp 1200w, img/world/near-d-2400.webp 2400w" sizes="max(100vw, 177.8svh)" width="2400" height="1350" alt="" decoding="async">
-            </picture>
-            <div class="faro" style="--d-left:57.183%;--d-top:40.534%;--d-width:24.114%;--d-ratio:579/600;--m-left:33.203%;--m-top:51.157%;--m-width:43.672%;--m-ratio:472/492">
-              <picture>
-                <source media="(max-aspect-ratio: 4/5)" srcset="img/world/faro-m-0.webp" width="472" height="492">
-                <img class="on" src="img/world/faro-d-0.webp" width="579" height="600" alt="" decoding="async">
-              </picture>
-              <i class="glow"></i>
-            </div>
-        </div></div>
-        <div class="layer clouds front"><img src="img/world/puff.webp" width="1100" height="620" alt="" loading="lazy" decoding="async"><img src="img/world/puff.webp" width="1100" height="620" alt="" loading="lazy" decoding="async"></div>
-        <div class="motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <img class="plane" src="img/world/plane.webp" width="450" height="350" alt="" decoding="async">
-
-        <div class="say first">
-          <h1>Personajes de WALL·E, a un fetch de distancia</h1>
-          <p>Una API gratuita con trece personajes en tres idiomas. Faro ya tiene listo tu mensaje: baja para lanzarlo.</p>
-          <p class="row"><a class="btn" href="#personajes">Ver personajes</a><a class="btn ghost" href="#api">Probar la API</a></p>
+    <section class="bridge" id="puente" aria-label="Consola de mando">
+      <div class="screens">
+        <div class="screen brief">
+          <h1>Toma el mando de la API de WALL·E</h1>
+          <p>Trece personajes, tres idiomas y ninguna clave. Elige a alguien de a bordo y pulsa Enviar: la respuesta llega a la pantalla.</p>
         </div>
-        <div class="say">
-          <h2>Lanza tu petición</h2>
-          <div class="note">
-          <p>Sin clave, sin registro y sin servidor propio. Escribes esto y la señal sale volando.</p>
-          <pre><code>const r = await fetch(
-  "https://samueleitorme.github.io/walle-api/v1/es/characters.json"
-);
-const { results } = await r.json();</code></pre>
-          </div>
-        </div>
-        <div class="say">
-          <h2>Cruza en tres idiomas</h2>
-          <p>Español, inglés y alemán llegan con el mismo formato. Cambias la ruta y tu código sigue igual.</p>
-          <ul class="routes"><li><code>/v1/<b>es</b>/characters.json</code></li><li><code>/v1/<b>en</b>/characters.json</code></li><li><code>/v1/<b>de</b>/characters.json</code></li></ul>
-        </div>
-        <div class="say">
-          <h2>Entrega en la estación Alba</h2>
-          <p>Aquí se clasifica cada respuesta. Dentro esperan trece personajes. <span class="turn">Arrastra la estación para girarla.</span></p>
-          <p class="row"><a class="btn" href="#personajes">Entrar en la estación</a></p>
-        </div>
-        <div class="stops" role="group" aria-label="Etapas del viaje"><button type="button"><span>Desierto</span></button><button type="button"><span>Nubes</span></button><button type="button"><span>Órbita</span></button><button type="button"><span>Estación</span></button></div>
-      </div>
-    </section>
-
-    <section class="room" id="personajes" aria-labelledby="crew-title">
-      <div class="room-head">
-        <h2 id="crew-title">Trece personajes en la sala de correo</h2>
-        <p>Elige un casillero y asómate a la ventana.</p>
-      </div>
-      <div class="room-view">
-        <div class="room-frame">
-          <picture>
-            <source type="image/avif" srcset="img/world/room-1200.avif 1200w, img/world/room-2040.avif 2040w" sizes="max(100vw, 1280px)">
-            <img src="img/world/room-1200.webp" srcset="img/world/room-1200.webp 1200w, img/world/room-2040.webp 2040w" sizes="max(100vw, 1280px)" width="2040" height="1148" alt="" loading="lazy" decoding="async">
-          </picture>
-          <div class="porthole"><img src="img/cut/wall-e.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
-        </div>
-        <p class="big-name" aria-hidden="true">WALL·E</p>
-      </div>
-      <div class="wrap desk">
-        <div class="desk-top">
-          <button type="button" class="round" id="prev" aria-label="Personaje anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+        <div class="screen view">
+          <p class="big" aria-hidden="true"><span>WALL·E</span></p>
+          <img src="img/cut/wall-e.webp" width="600" height="600" alt="" fetchpriority="high">
           <p class="about" aria-live="polite">Tras 700 años solo en la Tierra como el último Robot Compactador de Basura Clase Tierra, WALL·E ha desarrollado un fallo: una personalidad.</p>
-          <button type="button" class="round" id="next" aria-label="Personaje siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
         </div>
-        <div class="keys" role="group" aria-label="Elegir personaje"><button type="button" data-i="0" aria-pressed="true"><img src="img/thumb/wall-e.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>WALL·E</span></button><button type="button" data-i="1" aria-pressed="false"><img src="img/thumb/eve.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>EVE</span></button><button type="button" data-i="2" aria-pressed="false"><img src="img/thumb/auto.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>AUTO</span></button><button type="button" data-i="3" aria-pressed="false"><img src="img/thumb/vn-go.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>VN-GO</span></button><button type="button" data-i="4" aria-pressed="false"><img src="img/thumb/vaq-m.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>VAQ-M</span></button><button type="button" data-i="5" aria-pressed="false"><img src="img/thumb/pr-t.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>PR-T</span></button><button type="button" data-i="6" aria-pressed="false"><img src="img/thumb/hal.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>HAL</span></button><button type="button" data-i="7" aria-pressed="false"><img src="img/thumb/m-o.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>M-O</span></button><button type="button" data-i="8" aria-pressed="false"><img src="img/thumb/l-t.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>L-T</span></button><button type="button" data-i="9" aria-pressed="false"><img src="img/thumb/han-s.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>HAN-S</span></button><button type="button" data-i="10" aria-pressed="false"><img src="img/thumb/go-4.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>GO-4</span></button><button type="button" data-i="11" aria-pressed="false"><img src="img/thumb/d-fib.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>D-FIB</span></button><button type="button" data-i="12" aria-pressed="false"><img src="img/thumb/brl-a.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>BRL-A</span></button></div>
+        <div class="screen data">
+          <h2>Respuesta</h2>
+          <p class="line"><b>GET</b> /v1/es/characters.json</p>
+          <pre id="live" tabindex="0">{
+  &quot;id&quot;: 1,
+  &quot;name&quot;: &quot;wall·e&quot;,
+  &quot;description&quot;: &quot;Tras 700 años solo en la Tierra como el último Robot Compactador de Basura Clase Tierra, WALL·E ha desarrollado un fallo: una personalidad.&quot;,
+  &quot;poster&quot;: &quot;https://samueleitorme.github.io/walle-api/img/wall-e.jpeg&quot;
+}</pre>
+        </div>
+      </div>
+
+      <div class="deck">
+        <div class="dial">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3v7" transform="rotate(-150 50 50)"/><path d="M50 3v7" transform="rotate(-125 50 50)"/><path d="M50 3v7" transform="rotate(-100 50 50)"/><path d="M50 3v7" transform="rotate(-75 50 50)"/><path d="M50 3v7" transform="rotate(-50 50 50)"/><path d="M50 3v7" transform="rotate(-25 50 50)"/><path d="M50 3v7" transform="rotate(0 50 50)"/><path d="M50 3v7" transform="rotate(25 50 50)"/><path d="M50 3v7" transform="rotate(50 50 50)"/><path d="M50 3v7" transform="rotate(75 50 50)"/><path d="M50 3v7" transform="rotate(100 50 50)"/><path d="M50 3v7" transform="rotate(125 50 50)"/><path d="M50 3v7" transform="rotate(150 50 50)"/></svg>
+          <i class="cap"></i>
+          <input type="range" id="dial" min="0" max="12" value="0" aria-label="Selector de personaje" aria-valuetext="WALL·E">
+        </div>
+        <button type="button" class="step" id="prev" aria-label="Personaje anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+        <div class="keys" role="group" aria-label="Elegir personaje"><button type="button" data-i="0" aria-pressed="true"><img src="img/thumb/wall-e.webp" width="160" height="160" alt="" decoding="async"><span>WALL·E</span></button><button type="button" data-i="1" aria-pressed="false"><img src="img/thumb/eve.webp" width="160" height="160" alt="" decoding="async"><span>EVE</span></button><button type="button" data-i="2" aria-pressed="false"><img src="img/thumb/auto.webp" width="160" height="160" alt="" decoding="async"><span>AUTO</span></button><button type="button" data-i="3" aria-pressed="false"><img src="img/thumb/vn-go.webp" width="160" height="160" alt="" decoding="async"><span>VN-GO</span></button><button type="button" data-i="4" aria-pressed="false"><img src="img/thumb/vaq-m.webp" width="160" height="160" alt="" decoding="async"><span>VAQ-M</span></button><button type="button" data-i="5" aria-pressed="false"><img src="img/thumb/pr-t.webp" width="160" height="160" alt="" decoding="async"><span>PR-T</span></button><button type="button" data-i="6" aria-pressed="false"><img src="img/thumb/hal.webp" width="160" height="160" alt="" decoding="async"><span>HAL</span></button><button type="button" data-i="7" aria-pressed="false"><img src="img/thumb/m-o.webp" width="160" height="160" alt="" decoding="async"><span>M-O</span></button><button type="button" data-i="8" aria-pressed="false"><img src="img/thumb/l-t.webp" width="160" height="160" alt="" decoding="async"><span>L-T</span></button><button type="button" data-i="9" aria-pressed="false"><img src="img/thumb/han-s.webp" width="160" height="160" alt="" decoding="async"><span>HAN-S</span></button><button type="button" data-i="10" aria-pressed="false"><img src="img/thumb/go-4.webp" width="160" height="160" alt="" decoding="async"><span>GO-4</span></button><button type="button" data-i="11" aria-pressed="false"><img src="img/thumb/d-fib.webp" width="160" height="160" alt="" decoding="async"><span>D-FIB</span></button><button type="button" data-i="12" aria-pressed="false"><img src="img/thumb/brl-a.webp" width="160" height="160" alt="" decoding="async"><span>BRL-A</span></button><button type="button" id="random"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>Al azar</span></button></div>
+        <button type="button" class="step" id="next" aria-label="Personaje siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+        <div class="gauge">
+          <svg viewBox="0 0 120 76" aria-hidden="true"><path class="arc" d="M8 60a54 54 0 0 1 104 0"/><path d="M60 12v10" transform="rotate(-75 60 64)"/><path d="M60 12v6" transform="rotate(-50 60 64)"/><path d="M60 12v6" transform="rotate(-25 60 64)"/><path d="M60 12v10" transform="rotate(0 60 64)"/><path d="M60 12v6" transform="rotate(25 60 64)"/><path d="M60 12v6" transform="rotate(50 60 64)"/><path d="M60 12v10" transform="rotate(75 60 64)"/><path class="needle" d="M60 64V20"/><circle cx="60" cy="64" r="7"/></svg>
+          <p>Tiempo de respuesta</p>
+          <label class="sound"><input type="checkbox" id="sound" role="switch"><i></i>Sonido</label>
+        </div>
+        <div class="fire">
+          <button type="button" id="send">Enviar</button>
+          <p id="lamp" role="status">Listo para enviar</p>
+        </div>
       </div>
     </section>
 
-    <section class="mail" id="postales" aria-labelledby="mail-title">
-      <div class="wrap head">
-        <div><h2 id="mail-title">Una postal por personaje</h2><p>Cada postal es un objeto de la respuesta, con su nombre, su descripción y su imagen.</p></div>
-        <div class="row"><button type="button" class="round" id="prev-card" aria-label="Postal anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="round" id="next-card" aria-label="Postal siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>
-      </div>
-      <div class="rail" tabindex="0" role="region" aria-label="Postales de los personajes"><ul>
+    <section class="crew" id="personajes" aria-labelledby="crew-title">
+      <div class="wrap">
+        <div class="head"><h2 id="crew-title">Trece personajes a bordo</h2><p>Cada ficha es un objeto de la respuesta, con su nombre, su descripción y su imagen.</p></div>
+        <ul>
           <li id="wall-e" data-slug="wall-e" data-name="WALL·E">
-            <article class="postcard" aria-labelledby="name-0">
-              <div class="stamp"><img src="img/stamp/wall-e.webp" width="480" height="480" alt="Retrato de WALL·E" loading="lazy" decoding="async"></div>
-              <div class="letter">
-                <p class="unit">Postal 1 de 13</p>
+            <article aria-labelledby="name-0">
+              <img src="img/wall-e.jpeg" width="480" height="480" alt="Retrato de WALL·E" loading="lazy" decoding="async">
+              <div class="file">
+                <p class="unit">Ficha 1 de 13</p>
                 <h3 id="name-0">WALL·E</h3>
                 <p class="story">Tras 700 años solo en la Tierra como el último Robot Compactador de Basura Clase Tierra, WALL·E ha desarrollado un fallo: una personalidad.</p>
                 <details><summary>Ver el JSON</summary><pre tabindex="0">{
@@ -155,15 +108,15 @@ const { results } = await r.json();</code></pre>
   &quot;description&quot;: &quot;Tras 700 años solo en la Tierra como el último Robot Compactador de Basura Clase Tierra, WALL·E ha desarrollado un fallo: una personalidad.&quot;,
   &quot;poster&quot;: &quot;https://samueleitorme.github.io/walle-api/img/wall-e.jpeg&quot;
 }</pre></details>
-                <button type="button" class="btn small" data-copy="https://samueleitorme.github.io/walle-api/#wall-e">Copiar enlace</button>
+                <button type="button" class="btn" data-copy="https://samueleitorme.github.io/walle-api/#wall-e">Copiar enlace</button>
               </div>
             </article>
           </li>
           <li id="eve" data-slug="eve" data-name="EVE">
-            <article class="postcard" aria-labelledby="name-1">
-              <div class="stamp"><img src="img/stamp/eve.webp" width="480" height="480" alt="Retrato de EVE" loading="lazy" decoding="async"></div>
-              <div class="letter">
-                <p class="unit">Postal 2 de 13</p>
+            <article aria-labelledby="name-1">
+              <img src="img/stamp/eve.webp" width="480" height="480" alt="Retrato de EVE" loading="lazy" decoding="async">
+              <div class="file">
+                <p class="unit">Ficha 2 de 13</p>
                 <h3 id="name-1">EVE</h3>
                 <p class="story">Una elegante Evaluadora de Vegetación Extraterrestre de última generación. EVE siempre está centrada en su misión.</p>
                 <details><summary>Ver el JSON</summary><pre tabindex="0">{
@@ -172,15 +125,15 @@ const { results } = await r.json();</code></pre>
   &quot;description&quot;: &quot;Una elegante Evaluadora de Vegetación Extraterrestre de última generación. EVE siempre está centrada en su misión.&quot;,
   &quot;poster&quot;: &quot;https://samueleitorme.github.io/walle-api/img/eve.jpeg&quot;
 }</pre></details>
-                <button type="button" class="btn small" data-copy="https://samueleitorme.github.io/walle-api/#eve">Copiar enlace</button>
+                <button type="button" class="btn" data-copy="https://samueleitorme.github.io/walle-api/#eve">Copiar enlace</button>
               </div>
             </article>
           </li>
           <li id="auto" data-slug="auto" data-name="AUTO">
-            <article class="postcard" aria-labelledby="name-2">
-              <div class="stamp"><img src="img/stamp/auto.webp" width="480" height="480" alt="Retrato de AUTO" loading="lazy" decoding="async"></div>
-              <div class="letter">
-                <p class="unit">Postal 3 de 13</p>
+            <article aria-labelledby="name-2">
+              <img src="img/stamp/auto.webp" width="480" height="480" alt="Retrato de AUTO" loading="lazy" decoding="async">
+              <div class="file">
+                <p class="unit">Ficha 3 de 13</p>
                 <h3 id="name-2">AUTO</h3>
                 <p class="story">El piloto automático de la Axiom durante sus 700 años de viaje. Auto es frío, mecánico y bastante controlador con el capitán.</p>
                 <details><summary>Ver el JSON</summary><pre tabindex="0">{
@@ -189,15 +142,15 @@ const { results } = await r.json();</code></pre>
   &quot;description&quot;: &quot;El piloto automático de la Axiom durante sus 700 años de viaje. Auto es frío, mecánico y bastante controlador con el capitán.&quot;,
   &quot;poster&quot;: &quot;https://samueleitorme.github.io/walle-api/img/auto.jpeg&quot;
 }</pre></details>
-                <button type="button" class="btn small" data-copy="https://samueleitorme.github.io/walle-api/#auto">Copiar enlace</button>
+                <button type="button" class="btn" data-copy="https://samueleitorme.github.io/walle-api/#auto">Copiar enlace</button>
               </div>
             </article>
           </li>
           <li id="vn-go" data-slug="vn-go" data-name="VN-GO">
-            <article class="postcard" aria-labelledby="name-3">
-              <div class="stamp"><img src="img/stamp/vn-go.webp" width="480" height="480" alt="Retrato de VN-GO" loading="lazy" decoding="async"></div>
-              <div class="letter">
-                <p class="unit">Postal 4 de 13</p>
+            <article aria-labelledby="name-3">
+              <img src="img/stamp/vn-go.webp" width="480" height="480" alt="Retrato de VN-GO" loading="lazy" decoding="async">
+              <div class="file">
+                <p class="unit">Ficha 4 de 13</p>
                 <h3 id="name-3">VN-GO</h3>
                 <p class="story">Robot pintor con un sistema multicolor de distribución de pigmentos para todas las necesidades de pintura de la Axiom.</p>
                 <details><summary>Ver el JSON</summary><pre tabindex="0">{
@@ -206,15 +159,15 @@ const { results } = await r.json();</code></pre>
   &quot;description&quot;: &quot;Robot pintor con un sistema multicolor de distribución de pigmentos para todas las necesidades de pintura de la Axiom.&quot;,
   &quot;poster&quot;: &quot;https://samueleitorme.github.io/walle-api/img/vn-go.jpeg&quot;
 }</pre></details>
-                <button type="button" class="btn small" data-copy="https://samueleitorme.github.io/walle-api/#vn-go">Copiar enlace</button>
+                <button type="button" class="btn" data-copy="https://samueleitorme.github.io/walle-api/#vn-go">Copiar enlace</button>
               </div>
             </article>
           </li>
           <li id="vaq-m" data-slug="vaq-m" data-name="VAQ-M">
-            <article class="postcard" aria-labelledby="name-4">
-              <div class="stamp"><img src="img/stamp/vaq-m.webp" width="480" height="480" alt="Retrato de VAQ-M" loading="lazy" decoding="async"></div>
-              <div class="letter">
-                <p class="unit">Postal 5 de 13</p>
+            <article aria-labelledby="name-4">
+              <img src="img/stamp/vaq-m.webp" width="480" height="480" alt="Retrato de VAQ-M" loading="lazy" decoding="async">
+              <div class="file">
+                <p class="unit">Ficha 5 de 13</p>
                 <h3 id="name-4">VAQ-M</h3>
                 <p class="story">Robot aspiradora de cuello extensible a bordo de la Axiom. Está programado para limpiar y fregar, pero es propenso a los estornudos.</p>
                 <details><summary>Ver el JSON</summary><pre tabindex="0">{
@@ -223,15 +176,15 @@ const { results } = await r.json();</code></pre>
   &quot;description&quot;: &quot;Robot aspiradora de cuello extensible a bordo de la Axiom. Está programado para limpiar y fregar, pero es propenso a los estornudos.&quot;,
   &quot;poster&quot;: &quot;https://samueleitorme.github.io/walle-api/img/vaq-m.jpeg&quot;
 }</pre></details>
-                <button type="button" class="btn small" data-copy="https://samueleitorme.github.io/walle-api/#vaq-m">Copiar enlace</button>
+                <button type="button" class="btn" data-copy="https://samueleitorme.github.io/walle-api/#vaq-m">Copiar enlace</button>
               </div>
             </article>
           </li>
           <li id="pr-t" data-slug="pr-t" data-name="PR-T">
-            <article class="postcard" aria-labelledby="name-5">
-              <div class="stamp"><img src="img/stamp/pr-t.webp" width="480" height="480" alt="Retrato de PR-T" loading="lazy" decoding="async"></div>
-              <div class="letter">
-                <p class="unit">Postal 6 de 13</p>
+            <article aria-labelledby="name-5">
+              <img src="img/stamp/pr-t.webp" width="480" height="480" alt="Retrato de PR-T" loading="lazy" decoding="async">
+              <div class="file">
+                <p class="unit">Ficha 6 de 13</p>
                 <h3 id="name-5">PR-T</h3>
                 <p class="story">Peluquera robótica de la Axiom, programada para conversar mientras peina con su avanzada tecnología de corte.</p>
                 <details><summary>Ver el JSON</summary><pre tabindex="0">{
@@ -240,15 +193,15 @@ const { results } = await r.json();</code></pre>
   &quot;description&quot;: &quot;Peluquera robótica de la Axiom, programada para conversar mientras peina con su avanzada tecnología de corte.&quot;,
   &quot;poster&quot;: &quot;https://samueleitorme.github.io/walle-api/img/pr-t.jpeg&quot;
 }</pre></details>
-                <button type="button" class="btn small" data-copy="https://samueleitorme.github.io/walle-api/#pr-t">Copiar enlace</button>
+                <button type="button" class="btn" data-copy="https://samueleitorme.github.io/walle-api/#pr-t">Copiar enlace</button>
               </div>
             </article>
           </li>
           <li id="hal" data-slug="hal" data-name="HAL">
-            <article class="postcard" aria-labelledby="name-6">
-              <div class="stamp"><img src="img/stamp/hal.webp" width="480" height="480" alt="Retrato de HAL" loading="lazy" decoding="async"></div>
-              <div class="letter">
-                <p class="unit">Postal 7 de 13</p>
+            <article aria-labelledby="name-6">
+              <img src="img/stamp/hal.webp" width="480" height="480" alt="Retrato de HAL" loading="lazy" decoding="async">
+              <div class="file">
+                <p class="unit">Ficha 7 de 13</p>
                 <h3 id="name-6">HAL</h3>
                 <p class="story">Una resistente y leal cucaracha que sobrevive con aperitivos dulces. Hal es la mascota y mejor amiga de WALL·E en la Tierra.</p>
                 <details><summary>Ver el JSON</summary><pre tabindex="0">{
@@ -257,15 +210,15 @@ const { results } = await r.json();</code></pre>
   &quot;description&quot;: &quot;Una resistente y leal cucaracha que sobrevive con aperitivos dulces. Hal es la mascota y mejor amiga de WALL·E en la Tierra.&quot;,
   &quot;poster&quot;: &quot;https://samueleitorme.github.io/walle-api/img/hal.jpeg&quot;
 }</pre></details>
-                <button type="button" class="btn small" data-copy="https://samueleitorme.github.io/walle-api/#hal">Copiar enlace</button>
+                <button type="button" class="btn" data-copy="https://samueleitorme.github.io/walle-api/#hal">Copiar enlace</button>
               </div>
             </article>
           </li>
           <li id="m-o" data-slug="m-o" data-name="M-O">
-            <article class="postcard" aria-labelledby="name-7">
-              <div class="stamp"><img src="img/stamp/m-o.webp" width="480" height="480" alt="Retrato de M-O" loading="lazy" decoding="async"></div>
-              <div class="letter">
-                <p class="unit">Postal 8 de 13</p>
+            <article aria-labelledby="name-7">
+              <img src="img/stamp/m-o.webp" width="480" height="480" alt="Retrato de M-O" loading="lazy" decoding="async">
+              <div class="file">
+                <p class="unit">Ficha 8 de 13</p>
                 <h3 id="name-7">M-O</h3>
                 <p class="story">M-O, Microbio Obliterador, es un robot limpiador que elimina con entusiasmo cualquier contaminante que llegue a la Axiom.</p>
                 <details><summary>Ver el JSON</summary><pre tabindex="0">{
@@ -274,15 +227,15 @@ const { results } = await r.json();</code></pre>
   &quot;description&quot;: &quot;M-O, Microbio Obliterador, es un robot limpiador que elimina con entusiasmo cualquier contaminante que llegue a la Axiom.&quot;,
   &quot;poster&quot;: &quot;https://samueleitorme.github.io/walle-api/img/m-o.jpeg&quot;
 }</pre></details>
-                <button type="button" class="btn small" data-copy="https://samueleitorme.github.io/walle-api/#m-o">Copiar enlace</button>
+                <button type="button" class="btn" data-copy="https://samueleitorme.github.io/walle-api/#m-o">Copiar enlace</button>
               </div>
             </article>
           </li>
           <li id="l-t" data-slug="l-t" data-name="L-T">
-            <article class="postcard" aria-labelledby="name-8">
-              <div class="stamp"><img src="img/stamp/l-t.webp" width="480" height="480" alt="Retrato de L-T" loading="lazy" decoding="async"></div>
-              <div class="letter">
-                <p class="unit">Postal 9 de 13</p>
+            <article aria-labelledby="name-8">
+              <img src="img/stamp/l-t.webp" width="480" height="480" alt="Retrato de L-T" loading="lazy" decoding="async">
+              <div class="file">
+                <p class="unit">Ficha 9 de 13</p>
                 <h3 id="name-8">L-T</h3>
                 <p class="story">Robot de iluminación de la Axiom. L-T utiliza una bombilla halógena de 120 vatios de doble ajuste y un armazón magnético antigravedad.</p>
                 <details><summary>Ver el JSON</summary><pre tabindex="0">{
@@ -291,15 +244,15 @@ const { results } = await r.json();</code></pre>
   &quot;description&quot;: &quot;Robot de iluminación de la Axiom. L-T utiliza una bombilla halógena de 120 vatios de doble ajuste y un armazón magnético antigravedad.&quot;,
   &quot;poster&quot;: &quot;https://samueleitorme.github.io/walle-api/img/l-t.jpeg&quot;
 }</pre></details>
-                <button type="button" class="btn small" data-copy="https://samueleitorme.github.io/walle-api/#l-t">Copiar enlace</button>
+                <button type="button" class="btn" data-copy="https://samueleitorme.github.io/walle-api/#l-t">Copiar enlace</button>
               </div>
             </article>
           </li>
           <li id="han-s" data-slug="han-s" data-name="HAN-S">
-            <article class="postcard" aria-labelledby="name-9">
-              <div class="stamp"><img src="img/stamp/han-s.webp" width="480" height="480" alt="Retrato de HAN-S" loading="lazy" decoding="async"></div>
-              <div class="letter">
-                <p class="unit">Postal 10 de 13</p>
+            <article aria-labelledby="name-9">
+              <img src="img/stamp/han-s.webp" width="480" height="480" alt="Retrato de HAN-S" loading="lazy" decoding="async">
+              <div class="file">
+                <p class="unit">Ficha 10 de 13</p>
                 <h3 id="name-9">HAN-S</h3>
                 <p class="story">Uno de los muchos robots de masaje de la Axiom, con pantalla relajante y un chip de comportamiento tranquilo.</p>
                 <details><summary>Ver el JSON</summary><pre tabindex="0">{
@@ -308,15 +261,15 @@ const { results } = await r.json();</code></pre>
   &quot;description&quot;: &quot;Uno de los muchos robots de masaje de la Axiom, con pantalla relajante y un chip de comportamiento tranquilo.&quot;,
   &quot;poster&quot;: &quot;https://samueleitorme.github.io/walle-api/img/han-s.jpeg&quot;
 }</pre></details>
-                <button type="button" class="btn small" data-copy="https://samueleitorme.github.io/walle-api/#han-s">Copiar enlace</button>
+                <button type="button" class="btn" data-copy="https://samueleitorme.github.io/walle-api/#han-s">Copiar enlace</button>
               </div>
             </article>
           </li>
           <li id="go-4" data-slug="go-4" data-name="GO-4">
-            <article class="postcard" aria-labelledby="name-10">
-              <div class="stamp"><img src="img/stamp/go-4.webp" width="480" height="480" alt="Retrato de GO-4" loading="lazy" decoding="async"></div>
-              <div class="letter">
-                <p class="unit">Postal 11 de 13</p>
+            <article aria-labelledby="name-10">
+              <img src="img/stamp/go-4.webp" width="480" height="480" alt="Retrato de GO-4" loading="lazy" decoding="async">
+              <div class="file">
+                <p class="unit">Ficha 11 de 13</p>
                 <h3 id="name-10">GO-4</h3>
                 <p class="story">Pequeñas unidades reconocibles por sus luces rojas, encargadas de supervisar la seguridad de la Axiom.</p>
                 <details><summary>Ver el JSON</summary><pre tabindex="0">{
@@ -325,15 +278,15 @@ const { results } = await r.json();</code></pre>
   &quot;description&quot;: &quot;Pequeñas unidades reconocibles por sus luces rojas, encargadas de supervisar la seguridad de la Axiom.&quot;,
   &quot;poster&quot;: &quot;https://samueleitorme.github.io/walle-api/img/go-4.jpeg&quot;
 }</pre></details>
-                <button type="button" class="btn small" data-copy="https://samueleitorme.github.io/walle-api/#go-4">Copiar enlace</button>
+                <button type="button" class="btn" data-copy="https://samueleitorme.github.io/walle-api/#go-4">Copiar enlace</button>
               </div>
             </article>
           </li>
           <li id="d-fib" data-slug="d-fib" data-name="D-FIB">
-            <article class="postcard" aria-labelledby="name-11">
-              <div class="stamp"><img src="img/stamp/d-fib.webp" width="480" height="480" alt="Retrato de D-FIB" loading="lazy" decoding="async"></div>
-              <div class="letter">
-                <p class="unit">Postal 12 de 13</p>
+            <article aria-labelledby="name-11">
+              <img src="img/stamp/d-fib.webp" width="480" height="480" alt="Retrato de D-FIB" loading="lazy" decoding="async">
+              <div class="file">
+                <p class="unit">Ficha 12 de 13</p>
                 <h3 id="name-11">D-FIB</h3>
                 <p class="story">El robot desfibrilador de la Axiom, propenso a suministrar demasiada carga con sus palas. Suele decir «¿despejado?».</p>
                 <details><summary>Ver el JSON</summary><pre tabindex="0">{
@@ -342,15 +295,15 @@ const { results } = await r.json();</code></pre>
   &quot;description&quot;: &quot;El robot desfibrilador de la Axiom, propenso a suministrar demasiada carga con sus palas. Suele decir «¿despejado?».&quot;,
   &quot;poster&quot;: &quot;https://samueleitorme.github.io/walle-api/img/d-fib.jpeg&quot;
 }</pre></details>
-                <button type="button" class="btn small" data-copy="https://samueleitorme.github.io/walle-api/#d-fib">Copiar enlace</button>
+                <button type="button" class="btn" data-copy="https://samueleitorme.github.io/walle-api/#d-fib">Copiar enlace</button>
               </div>
             </article>
           </li>
           <li id="brl-a" data-slug="brl-a" data-name="BRL-A">
-            <article class="postcard" aria-labelledby="name-12">
-              <div class="stamp"><img src="img/stamp/brl-a.webp" width="480" height="480" alt="Retrato de BRL-A" loading="lazy" decoding="async"></div>
-              <div class="letter">
-                <p class="unit">Postal 13 de 13</p>
+            <article aria-labelledby="name-12">
+              <img src="img/stamp/brl-a.webp" width="480" height="480" alt="Retrato de BRL-A" loading="lazy" decoding="async">
+              <div class="file">
+                <p class="unit">Ficha 13 de 13</p>
                 <h3 id="name-12">BRL-A</h3>
                 <p class="story">Robot paraguas utilizado para dar sombra a los pasajeros de la Axiom con más frecuencia que para protegerlos de la lluvia.</p>
                 <details><summary>Ver el JSON</summary><pre tabindex="0">{
@@ -359,16 +312,17 @@ const { results } = await r.json();</code></pre>
   &quot;description&quot;: &quot;Robot paraguas utilizado para dar sombra a los pasajeros de la Axiom con más frecuencia que para protegerlos de la lluvia.&quot;,
   &quot;poster&quot;: &quot;https://samueleitorme.github.io/walle-api/img/brl-a.jpeg&quot;
 }</pre></details>
-                <button type="button" class="btn small" data-copy="https://samueleitorme.github.io/walle-api/#brl-a">Copiar enlace</button>
+                <button type="button" class="btn" data-copy="https://samueleitorme.github.io/walle-api/#brl-a">Copiar enlace</button>
               </div>
             </article>
           </li>
-        </ul></div>
+        </ul>
+      </div>
     </section>
 
     <section class="lab" id="api" aria-labelledby="api-title">
       <div class="wrap">
-        <div class="head"><div><h2 id="api-title">Envía tu primera petición</h2><p>Elige una ruta y mira la respuesta real. El código de al lado está listo para copiar.</p></div></div>
+        <div class="head"><h2 id="api-title">Abre un canal con la API</h2><p>Elige una ruta y mira la respuesta real. El código de al lado está listo para copiar.</p></div>
         <form class="request" id="request">
           <label for="endpoint">GET<span class="hide"> Ruta</span></label>
           <select id="endpoint">
@@ -388,7 +342,7 @@ const { results } = await r.json();</code></pre>
 const { results } = await response.json();
 
 console.log(results[0].name); // "wall·e"</pre>
-            <button type="button" class="btn small" id="copy-code">Copiar código</button>
+            <button type="button" class="btn" id="copy-code">Copiar código</button>
           </div>
           <div class="pane">
             <div class="pane-top"><h3>Respuesta</h3><p id="status" role="status"></p></div>
@@ -404,23 +358,25 @@ console.log(results[0].name); // "wall·e"</pre>
     }
   ]
 }</pre>
-            <button type="button" class="btn small" id="copy-url">Copiar ruta</button>
+            <button type="button" class="btn" id="copy-url">Copiar ruta</button>
           </div>
         </div>
-        <div class="faq">
-          <h2>Antes de usarla</h2>
-          <div><details><summary>¿Necesito una clave?</summary><p>No. Son archivos JSON públicos: haces una petición GET y ya tienes la respuesta.</p></details><details><summary>¿Funciona desde el navegador?</summary><p>Sí. GitHub Pages permite pedir los datos desde cualquier dominio, así que puedes usar fetch directamente en tu web.</p></details><details><summary>¿Qué devuelve cada personaje?</summary><p>Cuatro campos: id, name, description y poster. Solo la descripción cambia según el idioma.</p></details><details><summary>¿Sigue funcionando la ruta antigua?</summary><p>Sí. /characters.json, en inglés, se mantiene para no romper los proyectos que ya la usan.</p></details><details><summary>¿Es una web oficial?</summary><p>No. Es un proyecto de fans, sin relación con Disney ni con Pixar. Faro, el desierto y la estación son diseños propios de esta web.</p></details></div>
-        </div>
+      </div>
+    </section>
+
+    <section class="manual" id="manual" aria-labelledby="manual-title">
+      <div class="wrap">
+        <h2 id="manual-title">Manual de a bordo</h2>
+        <div><details><summary>¿Necesito una clave?</summary><p>No. Son archivos JSON públicos: haces una petición GET y ya tienes la respuesta.</p></details><details><summary>¿Funciona desde el navegador?</summary><p>Sí. GitHub Pages permite pedir los datos desde cualquier dominio, así que puedes usar fetch directamente en tu web.</p></details><details><summary>¿Qué devuelve cada personaje?</summary><p>Cuatro campos: id, name, description y poster. Solo la descripción cambia según el idioma.</p></details><details><summary>¿Sigue funcionando la ruta antigua?</summary><p>Sí. /characters.json, en inglés, se mantiene para no romper los proyectos que ya la usan.</p></details><details><summary>¿Es una web oficial?</summary><p>No. Es un proyecto de fans, sin relación con Disney ni con Pixar. La consola es un diseño propio, inspirado en la Axiom.</p></details></div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="night" aria-hidden="true"><img class="ground" src="img/world/night-1200.webp" srcset="img/world/night-1200.webp 1200w, img/world/night-2400.webp 2400w" sizes="max(100vw, 900px)" width="2400" height="1050" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap end">
-      <h2>Faro apaga la luz. La API no.</h2>
-      <p>Está siempre disponible y el código es abierto.</p>
-      <p class="row"><a class="btn" href="https://github.com/samueleitorme/walle-api">Ver el código en GitHub</a><a class="btn ghost" href="#inicio">Volver al principio</a></p>
+      <h2>Fin de la transmisión</h2>
+      <p>La API sigue disponible y el código es abierto.</p>
+      <p class="row"><a class="btn" href="https://github.com/samueleitorme/walle-api">Ver el código en GitHub</a><a class="btn ghost" href="#puente">Volver al principio</a></p>
     </div>
     <div class="wrap legal"><p>Proyecto de fans no oficial. WALL·E y sus personajes pertenecen a sus respectivos propietarios.</p><p>Retratos de los personajes: <a href="https://wayback-api.archive.org/">Wayback API Archive</a></p></div>
   </footer>

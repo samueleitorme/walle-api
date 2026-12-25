@@ -11,20 +11,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const pageUrl = (lang) => (lang === "es" ? SITE : `${SITE}${lang}/`);
 const slugOf = (c) => c.poster.split("/").pop().replace(/\.\w+$/, "");
 const label = (c) => c.name.toUpperCase();
-// Los estilos van dentro de cada página: así la portada se pinta sin esperar otro archivo
+// Los estilos van dentro de cada página: así la consola se pinta sin esperar otro archivo
 const css = read("css/style.css").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "").replace(/ ?([{};,]) ?/g, "$1").replace(/: /g, ":").replace(/;}/g, "}");
-const place = JSON.parse(read("tools/placement.json")); // dónde cae el robot en cada encuadre
-
-function plate(base, name, extra = "") {
-  const set = (kind, ext, widths) => widths.map((w) => `${base}img/world/${name}-${kind}-${w}.${ext} ${w}w`).join(", ");
-  const tall = "(max-aspect-ratio: 4/5)";
-  return `<picture>
-              <source media="${tall}" type="image/avif" srcset="${set("m", "avif", [540, 1080])}" sizes="max(100vw, 56.25svh)">
-              <source media="${tall}" srcset="${set("m", "webp", [540, 1080])}" sizes="max(100vw, 56.25svh)">
-              <source type="image/avif" srcset="${set("d", "avif", [1200, 2400])}" sizes="max(100vw, 177.8svh)">
-              <img src="${base}img/world/${name}-d-1200.webp" srcset="${set("d", "webp", [1200, 2400])}" sizes="max(100vw, 177.8svh)" width="2400" height="1350" alt="" ${extra}>
-            </picture>`;
-}
 
 function page(lang) {
   const t = texts[lang];
@@ -32,7 +20,6 @@ function page(lang) {
   const home = pageUrl(lang);
   const characters = JSON.parse(read(`v1/${lang}/characters.json`)).results.map((c) => ({ ...c, description: c.description.trim() }));
   const endpoint = `${SITE}v1/${lang}/characters.json`;
-  const eager = 'decoding="async"';
 
   const schema = {
     "@context": "https://schema.org",
@@ -57,30 +44,25 @@ function page(lang) {
     const slug = slugOf(c);
     return `
           <li id="${slug}" data-slug="${slug}" data-name="${esc(label(c))}">
-            <article class="postcard" aria-labelledby="name-${i}">
-              <div class="stamp"><img src="${base}img/stamp/${slug}.webp" width="480" height="480" alt="${esc(t.alt(label(c)))}" loading="lazy" decoding="async"></div>
-              <div class="letter">
+            <article aria-labelledby="name-${i}">
+              <img src="${base}img/${i ? `stamp/${slug}.webp` : c.poster.split("/").pop()}" width="480" height="480" alt="${esc(t.alt(label(c)))}" loading="lazy" decoding="async">
+              <div class="file">
                 <p class="unit">${t.unit(c.id)}</p>
                 <h3 id="name-${i}">${esc(label(c))}</h3>
                 <p class="story">${esc(c.description)}</p>
                 <details><summary>${t.json}</summary><pre tabindex="0">${esc(JSON.stringify(c, null, 2))}</pre></details>
-                <button type="button" class="btn small" data-copy="${home}#${slug}">${t.copyLink}</button>
+                <button type="button" class="btn" data-copy="${home}#${slug}">${t.copyLink}</button>
               </div>
             </article>
           </li>`;
   }).join("");
 
   const keys = characters.map((c, i) =>
-    `<button type="button" data-i="${i}" aria-pressed="${i === 0}"><img src="${base}img/thumb/${slugOf(c)}.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>${esc(label(c))}</span></button>`).join("");
+    `<button type="button" data-i="${i}" aria-pressed="${i === 0}"><img src="${base}img/thumb/${slugOf(c)}.webp" width="160" height="160" alt="" decoding="async"><span>${esc(label(c))}</span></button>`).join("");
 
-  const at = (kind) => ["left", "top", "width"].map((k) => `--${kind}-${k}:${place[kind][k]}%`).join(";") + `;--${kind}-ratio:${place[kind].ratio}`;
-  const robot = `<div class="faro" style="${at("d")};${at("m")}">
-              <picture>
-                <source media="(max-aspect-ratio: 4/5)" srcset="${base}img/world/faro-m-0.webp" width="${place.m.w}" height="${place.m.h}">
-                <img class="on" src="${base}img/world/faro-d-0.webp" width="${place.d.w}" height="${place.d.h}" alt="" ${eager}>
-              </picture>
-              <i class="glow"></i>
-            </div>`;
+  // Las marcas del dial y de la aguja, una por personaje y una cada 50 ms
+  const ticks = characters.map((_, i) => `<path d="M50 3v7" transform="rotate(${-150 + i * 25} 50 50)"/>`).join("");
+  const marks = Array.from({ length: 7 }, (_, i) => `<path d="M60 12v${i % 3 ? 6 : 10}" transform="rotate(${-75 + i * 25} 60 64)"/>`).join("");
 
   return `<!doctype html>
 <html lang="${lang}">
@@ -89,7 +71,7 @@ function page(lang) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(t.title)}</title>
   <meta name="description" content="${esc(t.description)}">
-  <meta name="theme-color" content="#d98a63">
+  <meta name="theme-color" content="#eceae4">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="${home}">
 ${Object.keys(texts).map((code) => `  <link rel="alternate" hreflang="${code}" href="${pageUrl(code)}">`).join("\n")}
@@ -105,110 +87,80 @@ ${Object.keys(texts).map((code) => `  <link rel="alternate" hreflang="${code}" h
   <meta property="og:image" content="${SITE}img/og-${lang}.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${esc(t.s0[0])}">
+  <meta property="og:image:alt" content="${esc(t.h1)}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="${base}fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${base}fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${base}fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${base}img/cut/${slugOf(characters[0])}.webp" as="image" fetchpriority="high">
   <style>${css.replaceAll("../fonts/", `${base}fonts/`)}</style>
   <script type="module" src="${base}js/main.js"></script>
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>
 </head>
-<body data-base="${base}" data-copied="${t.copied}" data-copy-failed="${t.copyFailed}" data-sending="${t.sending}" data-failed="${t.failed}">
+<body data-base="${base}" data-copied="${t.copied}" data-copy-failed="${t.copyFailed}" data-ready="${t.ready}" data-sending="${t.sending}" data-failed="${t.failed}">
   <a class="skip" href="#personajes">${t.skip}</a>
 
   <header class="top">
-    <a class="logo" href="#inicio">WALLE·API</a>
+    <a class="logo" href="#puente">WALLE<i></i>API</a>
     <nav aria-label="${t.menu}">
       <a href="#personajes">${t.navCrew}</a>
-      <a href="#postales">${t.navCards}</a>
       <a href="#api">${t.navApi}</a>
+      <a href="#manual">${t.navManual}</a>
       <a href="${REPO}">GitHub</a>
     </nav>
     <nav class="lang" aria-label="${t.langLabel}">${languages}</nav>
   </header>
 
   <main>
-    <section class="trip" id="inicio" aria-label="${esc(t.s0[0])}">
-      <div class="stage">
-        <div class="layer sky"></div>
-        <canvas class="layer stars" aria-hidden="true"></canvas>
-        <div class="layer planet"><img src="${base}img/world/planet.webp" width="2400" height="1000" alt="" loading="lazy" decoding="async"></div>
-        <div class="layer clouds back"><img src="${base}img/world/clouds.webp" width="1800" height="820" alt="" loading="lazy" decoding="async"></div>
-        <div class="layer ground far"><div class="frame">${plate(base, "far", eager)}</div></div>
-        <div class="layer ground mid"><div class="frame">${plate(base, "mid", eager)}<i class="beacon"></i></div></div>
-        <div class="layer ground near"><div class="frame">${plate(base, "near", eager)}
-            ${robot}
-        </div></div>
-        <div class="layer clouds front"><img src="${base}img/world/puff.webp" width="1100" height="620" alt="" loading="lazy" decoding="async"><img src="${base}img/world/puff.webp" width="1100" height="620" alt="" loading="lazy" decoding="async"></div>
-        <div class="motes" aria-hidden="true">${"<i></i>".repeat(14)}</div>
-        <img class="plane" src="${base}img/world/plane.webp" width="450" height="350" alt="" decoding="async">
-
-        <div class="say first">
-          <h1>${t.s0[0]}</h1>
-          <p>${t.s0[1]}</p>
-          <p class="row"><a class="btn" href="#personajes">${t.seeCrew}</a><a class="btn ghost" href="#api">${t.tryApi}</a></p>
+    <section class="bridge" id="puente" aria-label="${t.bridge}">
+      <div class="screens">
+        <div class="screen brief">
+          <h1>${t.h1}</h1>
+          <p>${t.intro}</p>
         </div>
-        <div class="say">
-          <h2>${t.s1[0]}</h2>
-          <div class="note">
-          <p>${t.s1[1]}</p>
-          <pre><code>const r = await fetch(
-  "${endpoint}"
-);
-const { results } = await r.json();</code></pre>
-          </div>
-        </div>
-        <div class="say">
-          <h2>${t.s2[0]}</h2>
-          <p>${t.s2[1]}</p>
-          <ul class="routes">${["es", "en", "de"].map((l) => `<li><code>/v1/<b>${l}</b>/characters.json</code></li>`).join("")}</ul>
-        </div>
-        <div class="say">
-          <h2>${t.s3[0]}</h2>
-          <p>${t.s3[1]} <span class="turn">${t.turn}</span></p>
-          <p class="row"><a class="btn" href="#personajes">${t.enter}</a></p>
-        </div>
-        <div class="stops" role="group" aria-label="${t.stopsLabel}">${t.stops.map((s) => `<button type="button"><span>${s}</span></button>`).join("")}</div>
-      </div>
-    </section>
-
-    <section class="room" id="personajes" aria-labelledby="crew-title">
-      <div class="room-head">
-        <h2 id="crew-title">${t.crewTitle}</h2>
-        <p>${t.crewText}</p>
-      </div>
-      <div class="room-view">
-        <div class="room-frame">
-          <picture>
-            <source type="image/avif" srcset="${base}img/world/room-1200.avif 1200w, ${base}img/world/room-2040.avif 2040w" sizes="max(100vw, 1280px)">
-            <img src="${base}img/world/room-1200.webp" srcset="${base}img/world/room-1200.webp 1200w, ${base}img/world/room-2040.webp 2040w" sizes="max(100vw, 1280px)" width="2040" height="1148" alt="" loading="lazy" decoding="async">
-          </picture>
-          <div class="porthole"><img src="${base}img/cut/${slugOf(characters[0])}.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
-        </div>
-        <p class="big-name" aria-hidden="true">${esc(label(characters[0]))}</p>
-      </div>
-      <div class="wrap desk">
-        <div class="desk-top">
-          <button type="button" class="round" id="prev" aria-label="${t.prev}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+        <div class="screen view">
+          <p class="big" aria-hidden="true"><span>${esc(label(characters[0]))}</span></p>
+          <img src="${base}img/cut/${slugOf(characters[0])}.webp" width="600" height="600" alt="" fetchpriority="high">
           <p class="about" aria-live="polite">${esc(characters[0].description)}</p>
-          <button type="button" class="round" id="next" aria-label="${t.next}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
         </div>
-        <div class="keys" role="group" aria-label="${t.pick}">${keys}</div>
+        <div class="screen data">
+          <h2>${t.screen}</h2>
+          <p class="line"><b>GET</b> /v1/${lang}/characters.json</p>
+          <pre id="live" tabindex="0">${esc(JSON.stringify(characters[0], null, 2))}</pre>
+        </div>
+      </div>
+
+      <div class="deck">
+        <div class="dial">
+          <svg viewBox="0 0 100 100" aria-hidden="true">${ticks}</svg>
+          <i class="cap"></i>
+          <input type="range" id="dial" min="0" max="${characters.length - 1}" value="0" aria-label="${t.selector}" aria-valuetext="${esc(label(characters[0]))}">
+        </div>
+        <button type="button" class="step" id="prev" aria-label="${t.prev}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+        <div class="keys" role="group" aria-label="${t.pick}">${keys}<button type="button" id="random"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>${t.random}</span></button></div>
+        <button type="button" class="step" id="next" aria-label="${t.next}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+        <div class="gauge">
+          <svg viewBox="0 0 120 76" aria-hidden="true"><path class="arc" d="M8 60a54 54 0 0 1 104 0"/>${marks}<path class="needle" d="M60 64V20"/><circle cx="60" cy="64" r="7"/></svg>
+          <p>${t.time}</p>
+          <label class="sound"><input type="checkbox" id="sound" role="switch"><i></i>${t.sound}</label>
+        </div>
+        <div class="fire">
+          <button type="button" id="send">${t.send}</button>
+          <p id="lamp" role="status">${t.ready}</p>
+        </div>
       </div>
     </section>
 
-    <section class="mail" id="postales" aria-labelledby="mail-title">
-      <div class="wrap head">
-        <div><h2 id="mail-title">${t.cardsTitle}</h2><p>${t.cardsText}</p></div>
-        <div class="row"><button type="button" class="round" id="prev-card" aria-label="${t.prevCard}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="round" id="next-card" aria-label="${t.nextCard}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>
+    <section class="crew" id="personajes" aria-labelledby="crew-title">
+      <div class="wrap">
+        <div class="head"><h2 id="crew-title">${t.crewTitle}</h2><p>${t.crewText}</p></div>
+        <ul>${cards}
+        </ul>
       </div>
-      <div class="rail" tabindex="0" role="region" aria-label="${t.rail}"><ul>${cards}
-        </ul></div>
     </section>
 
     <section class="lab" id="api" aria-labelledby="api-title">
       <div class="wrap">
-        <div class="head"><div><h2 id="api-title">${t.apiTitle}</h2><p>${t.apiText}</p></div></div>
+        <div class="head"><h2 id="api-title">${t.apiTitle}</h2><p>${t.apiText}</p></div>
         <form class="request" id="request">
           <label for="endpoint">GET<span class="hide"> ${t.route}</span></label>
           <select id="endpoint">
@@ -228,28 +180,30 @@ const { results } = await r.json();</code></pre>
 const { results } = await response.json();
 
 console.log(results[0].name); // "wall·e"</pre>
-            <button type="button" class="btn small" id="copy-code">${t.copyCode}</button>
+            <button type="button" class="btn" id="copy-code">${t.copyCode}</button>
           </div>
           <div class="pane">
             <div class="pane-top"><h3>${t.resTitle}</h3><p id="status" role="status"></p></div>
             <pre id="response" tabindex="0">${esc(JSON.stringify({ status: 200, message: "ok", results: [characters[0]] }, null, 2))}</pre>
-            <button type="button" class="btn small" id="copy-url">${t.copyUrl}</button>
+            <button type="button" class="btn" id="copy-url">${t.copyUrl}</button>
           </div>
         </div>
-        <div class="faq">
-          <h2>${t.faqTitle}</h2>
-          <div>${t.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
-        </div>
+      </div>
+    </section>
+
+    <section class="manual" id="manual" aria-labelledby="manual-title">
+      <div class="wrap">
+        <h2 id="manual-title">${t.faqTitle}</h2>
+        <div>${t.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="night" aria-hidden="true"><img class="ground" src="${base}img/world/night-1200.webp" srcset="${base}img/world/night-1200.webp 1200w, ${base}img/world/night-2400.webp 2400w" sizes="max(100vw, 900px)" width="2400" height="1050" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap end">
       <h2>${t.endTitle}</h2>
       <p>${t.endText}</p>
-      <p class="row"><a class="btn" href="${REPO}">${t.source}</a><a class="btn ghost" href="#inicio">${t.top}</a></p>
+      <p class="row"><a class="btn" href="${REPO}">${t.source}</a><a class="btn ghost" href="#puente">${t.top}</a></p>
     </div>
     <div class="wrap legal"><p>${t.fan}</p><p>${t.images} <a href="https://wayback-api.archive.org/">Wayback API Archive</a></p></div>
   </footer>
@@ -285,8 +239,7 @@ writeFileSync(new URL("404.html", root), `<!doctype html>
 </head>
 <body class="lost">
   <main>
-    <img src="/walle-api/img/world/plane.webp" width="450" height="350" alt="">
-    <h1>Este mensaje se perdió por el camino</h1>
+    <h1>Señal perdida</h1>
     <p>La página no existe. This page doesn't exist. Diese Seite gibt es nicht.</p>
     <p class="row"><a class="btn" href="/walle-api/">Español</a><a class="btn" href="/walle-api/en/" lang="en">English</a><a class="btn" href="/walle-api/de/" lang="de">Deutsch</a></p>
   </main>

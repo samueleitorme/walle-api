@@ -1,5 +1,6 @@
 // El probador: hace peticiones reales y enseña la respuesta.
 import { copyFrom } from "./copy.js";
+import { paintJson } from "./json.js";
 
 const $ = (s) => document.querySelector(s);
 const SITE = "https://samueleitorme.github.io/walle-api/";
@@ -20,19 +21,6 @@ let last = 0;
 const url = () => SITE + select.value;
 const drawSnippet = () => { $("#snippet").textContent = snippets[code](url()); };
 
-// Colorea el JSON creando nodos de texto, sin interpretar HTML
-function paintJson(json) {
-  const parts = JSON.stringify(json, null, 2).split(/("(?:[^"\\]|\\.)*"(?=:)|"(?:[^"\\]|\\.)*"|\b\d+\b)/);
-  output.replaceChildren(...parts.map((part, i) => {
-    if (i % 2 === 0) return part;
-    const span = document.createElement("span");
-    span.className = part[0] !== '"' ? "num" : (parts[i + 1]?.startsWith(":") ? "key" : "str");
-    span.textContent = part;
-    return span;
-  }));
-  output.scrollTop = 0;
-}
-
 async function send() {
   const id = ++last;
   const started = performance.now();
@@ -45,7 +33,7 @@ async function send() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const ms = Math.max(1, Math.round(performance.now() - started));
     const kb = (new Blob([body]).size / 1024).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 1 });
-    paintJson(JSON.parse(body));
+    paintJson(output, JSON.parse(body));
     status.textContent = `${response.status} · ${ms} ms · ${kb} kB`;
     status.className = "ok";
   } catch (error) {
