@@ -9,8 +9,8 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const lang of ["es", "en", "de"]) {
   await page.goto(url + (lang === "es" ? "" : `${lang}/`));
-  await page.addStyleTag({ content: ".top nav, .brief p { display: none !important } .bridge { min-height: 0; height: 566px } .deck { padding-block: 8px } .dial { width: 96px; height: 96px } .fire button { height: 60px }" });
-  await page.waitForTimeout(600);
+  await page.addStyleTag({ content: "header, .request { display: none } .stage { height: 630px }" });
+  await page.waitForTimeout(1500);
   await page.screenshot({ path: out(`og-${lang}.jpg`), type: "jpeg", quality: 84 });
 }
 await page.setViewportSize({ width: 180, height: 180 });
