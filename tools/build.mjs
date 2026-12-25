@@ -57,12 +57,13 @@ function page(lang) {
           </li>`;
   }).join("");
 
-  const keys = characters.map((c, i) =>
-    `<button type="button" data-i="${i}" aria-pressed="${i === 0}"><img src="${base}img/thumb/${slugOf(c)}.webp" width="160" height="160" alt="" decoding="async"><span>${esc(label(c))}</span></button>`).join("");
+  const rows = characters.map((c, i) =>
+    `<li><button type="button" data-i="${i}" aria-pressed="${i === 0}"><i>${String(c.id).padStart(2, "0")}</i><b>${esc(label(c))}</b><span>results[${i}]</span><em>${t.waiting}</em></button></li>`).join("");
+  const floats = [1, 2, 3, 4].map((i) => `<button type="button" tabindex="-1" data-i="${i}"><img src="${base}img/stamp/${slugOf(characters[i])}.webp" width="480" height="480" alt="" decoding="async"></button>`).join("");
 
-  // Las marcas del dial y de la aguja, una por personaje y una cada 50 ms
-  const ticks = characters.map((_, i) => `<path d="M50 3v7" transform="rotate(${-150 + i * 25} 50 50)"/>`).join("");
-  const marks = Array.from({ length: 7 }, (_, i) => `<path d="M60 12v${i % 3 ? 6 : 10}" transform="rotate(${-75 + i * 25} 60 64)"/>`).join("");
+  // Tablero: marcas del dial (una por personaje) y rayos del medidor (uno cada 10 ms)
+  const ticks = characters.map((_, i) => `<path d="M50 2v9" transform="rotate(${-150 + i * 25} 50 50)"/>`).join("");
+  const rays = Array.from({ length: 30 }, (_, i) => `<path d="M100 14v${i % 5 ? 20 : 30}" transform="rotate(${-58 + i * 4} 100 118)"/>`).join("");
 
   return `<!doctype html>
 <html lang="${lang}">
@@ -71,8 +72,8 @@ function page(lang) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(t.title)}</title>
   <meta name="description" content="${esc(t.description)}">
-  <meta name="theme-color" content="#eceae4">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#05080f">
+  <meta name="color-scheme" content="dark">
   <link rel="canonical" href="${home}">
 ${Object.keys(texts).map((code) => `  <link rel="alternate" hreflang="${code}" href="${pageUrl(code)}">`).join("\n")}
   <link rel="alternate" hreflang="x-default" href="${pageUrl("en")}">
@@ -89,14 +90,14 @@ ${Object.keys(texts).map((code) => `  <link rel="alternate" hreflang="${code}" h
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${esc(t.h1)}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="${base}fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="${base}fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${base}fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${base}fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${base}img/cut/${slugOf(characters[0])}.webp" as="image" fetchpriority="high">
   <style>${css.replaceAll("../fonts/", `${base}fonts/`)}</style>
   <script type="module" src="${base}js/main.js"></script>
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>
 </head>
-<body data-base="${base}" data-copied="${t.copied}" data-copy-failed="${t.copyFailed}" data-ready="${t.ready}" data-sending="${t.sending}" data-failed="${t.failed}">
+<body data-base="${base}" data-copied="${t.copied}" data-copy-failed="${t.copyFailed}" data-ready="${t.ready}" data-waiting="${t.waiting}" data-received="${t.received}" data-sending="${t.sending}" data-failed="${t.failed}">
   <a class="skip" href="#personajes">${t.skip}</a>
 
   <header class="top">
@@ -112,37 +113,41 @@ ${Object.keys(texts).map((code) => `  <link rel="alternate" hreflang="${code}" h
 
   <main>
     <section class="bridge" id="puente" aria-label="${t.bridge}">
-      <div class="screens">
-        <div class="screen brief">
-          <h1>${t.h1}</h1>
-          <p>${t.intro}</p>
+      <div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wall">
+        <div class="shots">
+          <div class="floats" aria-hidden="true">${floats}</div>
+          <div class="main">
+            <img src="${base}img/cut/${slugOf(characters[0])}.webp" width="600" height="600" alt="" fetchpriority="high">
+            <pre id="live" tabindex="0" aria-label="${t.screen}">${esc(JSON.stringify(characters[0], null, 2))}</pre>
+            <div class="caption">
+              <p class="big" aria-hidden="true">${esc(label(characters[0]))}</p>
+              <p class="about" aria-live="polite">${esc(characters[0].description)}</p>
+            </div>
+          </div>
         </div>
-        <div class="screen view">
-          <p class="big" aria-hidden="true"><span>${esc(label(characters[0]))}</span></p>
-          <img src="${base}img/cut/${slugOf(characters[0])}.webp" width="600" height="600" alt="" fetchpriority="high">
-          <p class="about" aria-live="polite">${esc(characters[0].description)}</p>
-        </div>
-        <div class="screen data">
-          <h2>${t.screen}</h2>
-          <p class="line"><b>GET</b> /v1/${lang}/characters.json</p>
-          <pre id="live" tabindex="0">${esc(JSON.stringify(characters[0], null, 2))}</pre>
+        <div class="side">
+          <div class="brief">
+            <h1>${t.h1}</h1>
+            <p>${t.intro}</p>
+          </div>
+          <div class="list" role="group" aria-label="${t.pick}">
+            <div class="beam" aria-hidden="true"></div>
+            <ul class="rows">${rows}</ul>
+          </div>
         </div>
       </div>
 
       <div class="deck">
+        <label class="sound"><input type="checkbox" id="sound" role="switch"><i></i>${t.sound}</label>
+        <button type="button" class="step" id="prev" aria-label="${t.prev}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
         <div class="dial">
-          <svg viewBox="0 0 100 100" aria-hidden="true">${ticks}</svg>
-          <i class="cap"></i>
+          <svg viewBox="0 0 100 100" aria-hidden="true">${ticks}<circle cx="50" cy="50" r="31"/><path class="hand" d="M50 38V17"/><circle class="eye" cx="50" cy="50" r="11"/></svg>
           <input type="range" id="dial" min="0" max="${characters.length - 1}" value="0" aria-label="${t.selector}" aria-valuetext="${esc(label(characters[0]))}">
         </div>
-        <button type="button" class="step" id="prev" aria-label="${t.prev}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
-        <div class="keys" role="group" aria-label="${t.pick}">${keys}<button type="button" id="random"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>${t.random}</span></button></div>
         <button type="button" class="step" id="next" aria-label="${t.next}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
-        <div class="gauge">
-          <svg viewBox="0 0 120 76" aria-hidden="true"><path class="arc" d="M8 60a54 54 0 0 1 104 0"/>${marks}<path class="needle" d="M60 64V20"/><circle cx="60" cy="64" r="7"/></svg>
-          <p>${t.time}</p>
-          <label class="sound"><input type="checkbox" id="sound" role="switch"><i></i>${t.sound}</label>
-        </div>
+        <div class="meter"><svg viewBox="0 0 200 74" aria-hidden="true">${rays}</svg><p>${t.time}</p></div>
+        <button type="button" class="step wide" id="random">${t.random}</button>
         <div class="fire">
           <button type="button" id="send">${t.send}</button>
           <p id="lamp" role="status">${t.ready}</p>
@@ -200,6 +205,7 @@ console.log(results[0].name); // "wall·e"</pre>
   </main>
 
   <footer>
+    <div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="wrap end">
       <h2>${t.endTitle}</h2>
       <p>${t.endText}</p>

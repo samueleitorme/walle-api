@@ -2,18 +2,20 @@
 import { paintJson } from "./json.js";
 
 const $ = (s) => document.querySelector(s);
-const { base, ready, sending, failed } = document.body.dataset;
+const { base, ready, waiting, received, sending, failed } = document.body.dataset;
 const lang = document.documentElement.lang;
 const cards = [...document.querySelectorAll(".crew li")];
-const keys = [...document.querySelectorAll(".keys [data-i]")];
+const list = $(".rows");
+const rows = [...list.querySelectorAll("button")];
+const floats = [...document.querySelectorAll(".floats button")];
+const rays = [...document.querySelectorAll(".meter path")];
 const crew = cards.map((card) => JSON.parse(card.querySelector("pre").textContent));
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const view = $(".view");
+const view = $(".main");
 const image = view.querySelector("img");
 const dial = $("#dial");
-const data = $(".data");
 const lamp = $("#lamp");
-const big = $(".big span");
+const big = $(".big");
 let index = 0;
 let lastRequest = 0;
 
@@ -41,18 +43,20 @@ function setLamp(text, state = "") {
   lamp.className = state;
 }
 
-// El nombre ocupa siempre el ancho de la pantalla
-function fitName() {
-  big.style.setProperty("--fit", 10);
-  const width = big.offsetWidth;
-  if (width) big.style.setProperty("--fit", Math.min((10 * big.parentElement.clientWidth * 0.92) / width, 36));
+// El haz de luz une el marco con la fila elegida, también si la lista se desplaza
+function aim() {
+  const top = rows[index].getBoundingClientRect().top - list.getBoundingClientRect().top;
+  const beam = $(".beam");
+  beam.style.transform = `translateY(${top}px)`;
+  beam.classList.toggle("off", top < -4 || top > list.clientHeight - 30);
 }
 
 function show(character) {
-  paintJson($("#live"), character);
-  data.classList.remove("typing");
-  void data.offsetWidth; // reinicia la animación
-  data.classList.add("typing");
+  const live = $("#live");
+  paintJson(live, character);
+  live.classList.remove("typing");
+  void live.offsetWidth; // reinicia la animación
+  live.classList.add("typing");
 }
 
 export function choose(next, way = Math.sign(next - index) || 1) {
@@ -62,7 +66,6 @@ export function choose(next, way = Math.sign(next - index) || 1) {
   view.classList.toggle("hang", slug === "auto"); // AUTO cuelga del techo
   view.style.setProperty("--way", way);
   big.textContent = name;
-  fitName();
   $(".about").textContent = crew[index].description;
   view.classList.remove("go");
   void view.offsetWidth;
@@ -71,10 +74,13 @@ export function choose(next, way = Math.sign(next - index) || 1) {
   dial.value = index;
   dial.setAttribute("aria-valuetext", name);
   dial.parentElement.style.setProperty("--turn", `${-150 + index * 25}deg`);
-  keys.forEach((key, i) => key.setAttribute("aria-pressed", i === index));
-  const box = $(".keys");
-  const key = keys[index];
-  box.scrollTo({ left: key.offsetLeft - box.offsetLeft - (box.clientWidth - key.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" });
+  rows.forEach((row, i) => row.setAttribute("aria-pressed", i === index));
+  floats.forEach((float, i) => {
+    float.dataset.i = (index + i + 1) % crew.length;
+    float.firstChild.src = `${base}img/stamp/${cards[float.dataset.i].dataset.slug}.webp`;
+  });
+  list.scrollTo({ top: rows[index].parentElement.offsetTop, behavior: calm.matches ? "auto" : "smooth" });
+  aim();
   show(crew[index]);
   setLamp(ready);
   click(0.8 + index * 0.04);
@@ -92,8 +98,13 @@ async function send() {
     if (id !== lastRequest) return;
     const ms = Math.max(1, Math.round(performance.now() - started));
     show(results[index]);
+    rows.forEach((row, i) => {
+      row.style.setProperty("--i", i);
+      row.classList.toggle("got", Boolean(results[i]));
+      row.lastChild.textContent = results[i] ? received : waiting;
+    });
     setLamp(`${response.status} · ${ms} ms`, "ok");
-    $(".gauge").style.setProperty("--ms", `${-75 + Math.min(ms / 2, 150)}deg`); // de 0 a 300 ms
+    rays.forEach((ray, i) => ray.classList.toggle("lit", i <= ms / 10)); // cada rayo son 10 ms
     click(1.6);
   } catch (error) {
     if (id !== lastRequest) return;
@@ -109,13 +120,15 @@ export function startConsole() {
   $("#sound").addEventListener("change", () => click());
   $("#random").addEventListener("click", () => choose(index + 1 + Math.floor(Math.random() * (crew.length - 1))));
   dial.addEventListener("input", () => choose(Number(dial.value)));
-  keys.forEach((key, i) => key.addEventListener("click", () => choose(i)));
-  $(".keys").addEventListener("keydown", (event) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    if (!step || event.target.id === "random") return;
+  for (const button of [...rows, ...floats]) button.addEventListener("click", () => choose(Number(button.dataset.i)));
+  list.addEventListener("scroll", aim, { passive: true });
+  addEventListener("resize", aim);
+  list.addEventListener("keydown", (event) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (!step) return;
     event.preventDefault();
     choose(index + step, step);
-    keys[index].focus({ preventScroll: true });
+    rows[index].focus({ preventScroll: true });
   });
 
   let startX = null;
@@ -133,6 +146,5 @@ export function startConsole() {
   const linked = cards.findIndex((card) => `#${card.id}` === location.hash);
   if (linked > 0) choose(linked);
   else paintJson($("#live"), crew[0]);
-  fitName();
-  document.fonts.ready.then(fitName);
+  aim();
 }
