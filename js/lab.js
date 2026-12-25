@@ -1,4 +1,5 @@
 // El panel: hace peticiones reales y enseña la respuesta.
+import { paintCode } from "./code.js";
 import { copyFrom } from "./copy.js";
 import { paintJson } from "./json.js";
 
@@ -20,7 +21,7 @@ let last = 0;
 let marked = 0;
 
 const path = () => `v1/${lang}/characters.json`;
-const drawSnippet = () => { $("#snippet").textContent = snippets[code](SITE + path()); };
+const drawSnippet = () => { paintCode($("#snippet"), snippets[code](SITE + path()), code); };
 
 // Marca un personaje en la respuesta y la desplaza hasta él
 export function mark(index) {
@@ -65,6 +66,7 @@ function group(selector, change) {
 }
 
 export function startLab() {
+  drawSnippet();
   paintJson(output, JSON.parse(output.textContent));
   mark(0);
   group(".path", (data) => { lang = data.lang; send(); });

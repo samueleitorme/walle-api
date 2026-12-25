@@ -77,8 +77,10 @@ h1 { font-size: clamp(50px, 6.6vw, 150px); line-height: .88; letter-spacing: -.0
 .panes pre { position: relative; height: 460px; margin-top: 14px; padding-bottom: 40px; overflow: auto; scrollbar-width: thin; scrollbar-color: #4a5a85 #0000; }
 .item { display: block; border-left: 4px solid #0000; opacity: .82; }
 .item.on { border-color: var(--light); background: var(--blue); opacity: 1; }
-.key { color: var(--light); }
-.num { color: var(--orange); }
+.key, .fn { color: var(--light); }
+.str { color: #ffd694; }
+.num, .kw { color: var(--orange); }
+.com { color: #94a1c4; }
 
 /* Los personajes, de pie sobre la misma pared */
 .crew { padding: 96px var(--edge) 110px; background: var(--blue); }

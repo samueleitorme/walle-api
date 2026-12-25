@@ -66,7 +66,7 @@ node tools/build.mjs
 | `tools/build.mjs` | La plantilla de la página |
 | `js/screen.js` | La pantalla: la lista de personajes y el texto de cada uno |
 | `js/lines.js` | Dibuja a cada personaje con líneas de luz en un `canvas` |
-| `js/json.js` | Colorea las respuestas JSON |
+| `js/json.js`, `js/code.js` | Colorean las respuestas JSON y los ejemplos de código |
 | `js/lab.js`, `js/copy.js` | El panel de peticiones y los botones de copiar |
 | `img/cut/` | Los retratos de los personajes, recortados |
 | `tools/og.mjs` | Las imágenes para compartir en redes |
