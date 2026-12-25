@@ -67,7 +67,7 @@ node tools/build.mjs
 | `js/console.js` | La pantalla y sus mandos: lista, dial, botón de enviar, medidor y sonido |
 | `js/json.js` | Colorea las respuestas JSON |
 | `js/lab.js`, `js/copy.js` | El probador de la API y los botones de copiar |
-| `img/cut/`, `img/thumb/`, `img/stamp/` | Los retratos de los personajes, recortados y en pequeño |
+| `img/cut/`, `img/stamp/` | Los retratos de los personajes, recortados y en pequeño |
 | `tools/og.mjs` | Las imágenes para compartir en redes |
 
 Para verla en local hace falta un servidor:
