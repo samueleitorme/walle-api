@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://samueleitorme.github.io/walle-api/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://samueleitorme.github.io/walle-api/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://samueleitorme.github.io/walle-api/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://samueleitorme.github.io/walle-api/de/"/>
+  </url>
+  <url>
+    <loc>https://samueleitorme.github.io/walle-api/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://samueleitorme.github.io/walle-api/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://samueleitorme.github.io/walle-api/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://samueleitorme.github.io/walle-api/de/"/>
+  </url>
+  <url>
+    <loc>https://samueleitorme.github.io/walle-api/de/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://samueleitorme.github.io/walle-api/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://samueleitorme.github.io/walle-api/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://samueleitorme.github.io/walle-api/de/"/>
+  </url>
+</urlset>
