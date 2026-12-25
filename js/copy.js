@@ -1,18 +1,16 @@
-import { texts } from "./i18n.js";
-
-// El botón confirma la copia y después recupera su texto
+// El botón confirma la copia y después recupera su texto.
 export function copyFrom(button, getText) {
+  const original = button.textContent;
   let timer;
   button.addEventListener("click", async () => {
-    const t = () => texts[document.documentElement.lang];
-    let result = "copied";
+    let message = document.body.dataset.copied;
     try {
       await navigator.clipboard.writeText(getText());
     } catch {
-      result = "copyFailed";
+      message = document.body.dataset.copyFailed;
     }
-    button.textContent = t()[result];
+    button.textContent = message;
     clearTimeout(timer);
-    timer = setTimeout(() => { button.textContent = t()[button.dataset.i18n]; }, 1800);
+    timer = setTimeout(() => { button.textContent = original; }, 1800);
   });
 }

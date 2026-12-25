@@ -1,176 +1,189 @@
-// El viaje de la portada: capas que se desplazan según el scroll.
+// El viaje: capas pintadas que se mueven con el scroll, y el avión de papel que las cruza.
 const $ = (s) => document.querySelector(s);
 const clamp = (x, min = 0, max = 1) => Math.min(max, Math.max(min, x));
 const ease = (x) => x * x * (3 - 2 * x);
+const span = (p, from, to) => ease(clamp((p - from) / (to - from)));
 
 const trip = $(".trip");
 const stage = $(".stage");
-const route = $(".route");
+const plane = $(".plane");
 const says = [...document.querySelectorAll(".say")];
-const stops = [0, 0.34, 0.64, 1]; // punto del scroll en que se lee cada etapa
+const buttons = [...document.querySelectorAll(".stops button")];
+const stops = [0, 0.3, 0.64, 1]; // punto del scroll en que se lee cada etapa
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const isSmall = () => innerWidth < 760;
+const tall = matchMedia("(max-aspect-ratio: 4/5)");
 
-const el = {
-  sky: $(".sky"), stars: $(".stars"), planet: $("#planet"), junk: $("#junk"), ship: $("#ship"),
-  clouds: $("#clouds"), eve: $("#eve"), walle: $("#walle"),
-  far: $("#towers-far"), mid: $("#towers-mid"), near: $("#towers-near"),
+const layer = {
+  sky: $(".sky"), stars: $(".stars"), planet: $(".planet"), back: $(".back"), front: $(".front"),
+  far: $(".far"), mid: $(".mid"), near: $(".near"), motes: $(".motes"),
 };
-// Cuanto más cerca está la capa, más rápido se queda atrás
-const ground = [[el.far, 0.9], [el.mid, 1.35], [el.walle, 1.7], [el.near, 2.1]];
 
-// Azar con semilla: el paisaje es siempre el mismo
-let seed = 7;
-const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// Ruta del avión: [avance, x, y, tamaño, giro]. x e y son fracciones de la pantalla.
+const routes = {
+  wide: [[0, 0, 0, 1, 0], [0.09, 0.8, 0.3, 1.05, -8], [0.2, 0.62, 0.46, 1.5, 6], [0.3, 0.72, 0.5, 1.75, -4], [0.44, 0.5, 0.3, 1.15, -14], [0.64, 0.66, 0.36, 1.1, 4], [0.8, 0.56, 0.6, 0.8, -6], [0.93, 0.68, 0.5, 0.22, -10], [1, 0.7, 0.48, 0, -10]],
+  tall: [[0, 0, 0, 1, 0], [0.09, 0.72, 0.42, 1.2, -8], [0.2, 0.42, 0.66, 1.7, 6], [0.3, 0.6, 0.72, 1.9, -4], [0.44, 0.4, 0.5, 1.3, -14], [0.64, 0.7, 0.62, 1.2, 4], [0.8, 0.36, 0.72, 0.9, -6], [0.93, 0.5, 0.66, 0.25, -10], [1, 0.5, 0.64, 0, -10]],
+};
+const hold = { d: [0.7713, 0.4804], m: [0.6723, 0.5552] }; // la mano de Faro, en fracciones de la lámina
 
-function drawTowers(layer, size, colors, light, shade, heightAt) {
-  const svg = layer.firstElementChild;
-  const W = innerWidth;
-  const H = svg.clientHeight;
-  let out = "";
-  for (let x = -size; x < W + size;) {
-    const wide = 1 + Math.floor(random() * 3);
-    const rows = Math.max(0, Math.round(heightAt((x + size * wide / 2) / W) * H / size + random() * 2.4 - 1.2));
-    for (let r = 0; r < rows; r++) {
-      const start = r > rows - 3 ? Math.floor(random() * wide) : 0;
-      for (let c = start; c < wide; c++) {
-        const X = x + c * size + (random() - 0.5) * size * 0.12;
-        const Y = H - (r + 1) * size;
-        const color = colors[Math.floor(random() * colors.length)];
-        out += `<path fill="${color}" d="M${X} ${Y}h${size + 1}v${size + 1}h${-size - 1}z"/>`
-          + `<path fill="${shade}" d="M${X + size * 0.68} ${Y}h${size * 0.32 + 1}v${size + 1}h${-size * 0.32 - 1}z"/>`
-          + `<path fill="${light}" d="M${X} ${Y}h${size * 0.92}v${size * 0.09}h${-size * 0.92}z"/>`;
-        if (size > 30) {
-          out += `<path stroke="${shade}" stroke-width="2" fill="none" d="M${X + size * 0.1} ${Y + size * (0.3 + random() * 0.2)}l${size * 0.3} ${size * 0.1} ${size * 0.26} ${-size * 0.14}M${X + size * 0.12} ${Y + size * 0.72}l${size * 0.42} ${size * (random() * 0.16 - 0.08)}"/>`;
-        }
-      }
-    }
-    x += wide * size + (random() < 0.4 ? size * random() * 2 : 0);
-  }
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  svg.innerHTML = out;
-}
-
-function drawStars() {
-  const ratio = Math.min(devicePixelRatio, 2);
-  const w = el.stars.width = innerWidth * ratio;
-  const h = el.stars.height = innerHeight * ratio;
-  const g = el.stars.getContext("2d");
-  for (let i = 0; i < 260; i++) {
-    g.fillStyle = random() < 0.15 ? "#ffcf96" : "#fff";
-    g.globalAlpha = 0.3 + random() * 0.7;
-    g.beginPath();
-    g.arc(random() * w, random() * h, (0.4 + random() * random() * 1.8) * ratio, 0, 7);
-    g.fill();
-  }
-}
-
-function drawJunk() {
-  const satellite = '<path fill="#d98a5b" d="M-9-14H9v28H-9z"/><path fill="#7d3a4a" d="M2-14h7v28H2z"/><path fill="#6f7fc0" d="M-52-9h38V9h-38zM14-9h38V9H14z"/><path stroke="#2b1a40" stroke-width="2" d="M-39-9V9M-26-9V9M27-9V9M40-9V9"/>';
-  const sputnik = '<circle r="15" fill="#e7b487"/><path fill="#8b4552" d="M0-15a15 15 0 0 1 0 30 22 22 0 0 0 0-30z"/><path stroke="#e7b487" stroke-width="2" d="M-10-10-40-26M-10 10l-30 16M-14 0h-34"/>';
-  el.junk.firstElementChild.innerHTML = Array.from({ length: 26 }, (_, i) => {
-    const x = i * 50 + random() * 40 - 30;
-    const q = random();
-    // A la izquierda va el texto: ahí la chatarra pasa por encima o por debajo
-    const y = x < 640 ? (i % 2 ? 105 + q * 55 : 700 + q * 90) : 250 + Math.sin(i / 4) * 110 + q * 260;
-    return `<g class="${x < 640 && y < 200 ? "over-text" : ""}" transform="translate(${x} ${y}) rotate(${random() * 360}) scale(${0.45 + random() * 1.15})">${i % 3 ? satellite : sputnik}</g>`;
-  }).join("");
-}
-
-function drawScene() {
-  seed = 7;
-  const small = isSmall();
-  drawTowers(el.far, small ? 13 : 20, ["#e29a55", "#dc9350", "#e7a25d"], "#f7c27c", "#cf8344",
-    (x) => 0.2 + 0.3 * Math.abs(Math.sin(x * 7 + 1)));
-  drawTowers(el.mid, small ? 22 : 36, ["#b8623a", "#ad5935", "#c06b3f"], "#e39455", "#954a2f",
-    (x) => (x < 0.5 ? (small ? 0.14 : 0.13 + 0.05 * Math.sin(x * 14)) : 0.2 + 0.36 * Math.max(0, Math.sin((x - 0.42) * 6.5))));
-  drawTowers(el.near, small ? 30 : 50, ["#5b2620", "#66302a", "#4f201d"], "#a65635", "#3a130f", () => 0.055);
-  drawStars();
-  drawJunk();
-  const ship = el.ship.firstElementChild;
-  ship.setAttribute("viewBox", small ? "470 60 680 420" : "0 0 1200 800");
-  ship.setAttribute("preserveAspectRatio", small ? "xMidYMid meet" : "xMidYMid slice");
-}
-
-let shown = 0; // avance del viaje, de 0 a 1; lo lee también la escena 3D
+let shown = 0;
+let still;
 const length = () => trip.offsetHeight - stage.clientHeight;
 const nearest = (p) => stops.reduce((best, s, i) => (Math.abs(p - s) < Math.abs(p - stops[best]) ? i : best), 0);
 
+function placePlane(p, W, H) {
+  const path = tall.matches ? routes.tall : routes.wide;
+  const [fx, fy] = tall.matches ? hold.m : hold.d;
+  const frameW = Math.max(W, H * (tall.matches ? 9 / 16 : 16 / 9));
+  const frameH = frameW * (tall.matches ? 16 / 9 : 9 / 16);
+  path[0][1] = (W / 2 + (fx - 0.5) * frameW) / W;
+  path[0][2] = (H - (1 - fy) * frameH) / H;
+  let i = 0;
+  while (i < path.length - 2 && p > path[i + 1][0]) i++;
+  const at = (k) => path[clamp(k, 0, path.length - 1)];
+  const t = clamp((p - at(i)[0]) / (at(i + 1)[0] - at(i)[0]));
+  // Curva suave que pasa por todos los puntos
+  const curve = (c) => {
+    const [a, b, d, e] = [at(i - 1)[c], at(i)[c], at(i + 1)[c], at(i + 2)[c]];
+    return 0.5 * (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t ** 3);
+  };
+  // En la mano tiene el tamaño que le toca en la lámina
+  const inHand = (frameW * (tall.matches ? 0.19 : 0.1)) / plane.offsetWidth;
+  const scale = Math.max(0, curve(3)) * (inHand + (1 - inHand) * span(p, 0, 0.12));
+  plane.style.transform = `translate3d(${curve(1) * W}px, ${curve(2) * H}px, 0) translate(-50%, -50%) rotate(${curve(4)}deg) scale(${scale})`;
+}
+
 function render() {
+  const W = stage.clientWidth;
   const H = stage.clientHeight;
-  const small = isSmall();
   let p = clamp((scrollY - trip.offsetTop) / length());
   const current = nearest(p);
   if (calm.matches) p = stops[current]; // sin movimiento: se pasa de una escena a la siguiente
   shown = p;
-  const move = (layer, y) => { layer.style.transform = `translate3d(0,${y * H}px,0)`; };
+  const move = (el, y) => { el.style.transform = `translate3d(0,${y * H}px,0)`; };
 
-  move(el.sky, 3 * clamp(p / 0.72));
-  for (const [layer, speed] of ground) move(layer, p * 3.2 * speed);
-  el.stars.style.opacity = clamp((p - 0.25) / 0.25);
-  move(el.clouds, (p - 0.17) * 6.6);
-  move(el.junk, (p - 0.34) * 3.8);
-  move(el.planet, 1 - (small ? 1 : 0.72) * ease(clamp((p - 0.36) / 0.22)) + clamp((p - 0.72) / 0.28) * 0.6);
-
-  const enter = clamp((p - 0.46) / 0.16);
-  const leave = clamp((p - 0.72) / 0.16);
-  el.eve.style.transform = `translate3d(${(1 - ease(enter)) * 60}%,${((1 - ease(enter)) * 0.5 - ease(leave) * 1.1) * H}px,0) rotate(${(1 - enter) * 14 - leave * 10}deg)`;
-  const dock = ease(clamp((p - 0.76) / 0.22));
-  el.ship.style.transform = `translate3d(${(1 - dock) * 110}%,${(1 - dock) * H * -0.2}px,0)`;
+  move(layer.sky, 3 * clamp(p / 0.7));
+  move(layer.far, p * 3.6);
+  move(layer.mid, p * 4.2);
+  move(layer.near, p * 5);
+  layer.motes.style.opacity = 1 - clamp(p / 0.08);
+  layer.stars.style.opacity = clamp((p - 0.34) / 0.2);
+  move(layer.back, (p - 0.25) * 4.6);
+  move(layer.front, (p - 0.28) * 6.4);
+  move(layer.planet, 1.05 - span(p, 0.44, 0.63) * 1.05 + span(p, 0.74, 0.96) * 0.62);
+  placePlane(p, W, H);
+  if (still) still.style.opacity = span(p, 0.8, 0.96);
 
   says.forEach((say, i) => {
-    const opacity = clamp((0.15 - Math.abs(p - stops[i])) / 0.06);
+    const opacity = clamp(((i ? 0.12 : 0.1) - Math.abs(p - stops[i])) / 0.05);
     say.style.opacity = opacity;
     say.classList.toggle("off", !opacity);
   });
-  [...route.children].forEach((b, i) => b.setAttribute("aria-current", i === current));
+  buttons.forEach((b, i) => b.setAttribute("aria-current", i === current));
+  $(".top").classList.toggle("light", p > 0.1);
 }
 
-export function labelStops(names) {
-  route.innerHTML = names.map((name) => `<button type="button"><span>${name}</span></button>`).join("");
-  render();
+// Azar con semilla: las estrellas no cambian de sitio al girar la pantalla
+function drawStars() {
+  let seed = 7;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const ratio = Math.min(devicePixelRatio, 2);
+  const w = layer.stars.width = innerWidth * ratio;
+  const h = layer.stars.height = innerHeight * ratio;
+  const g = layer.stars.getContext("2d");
+  for (let i = 0; i < 300; i++) {
+    const r = (0.35 + random() ** 6 * 1.7) * ratio;
+    const x = random() * w;
+    const y = random() * h;
+    g.globalAlpha = 0.35 + random() * 0.65;
+    g.fillStyle = random() < 0.2 ? "#ffd3a1" : random() < 0.2 ? "#bcd0ff" : "#fff";
+    g.beginPath();
+    g.arc(x, y, r, 0, 7);
+    g.fill();
+    if (r > 1.5 * ratio) {
+      const halo = g.createRadialGradient(x, y, 0, x, y, r * 5);
+      halo.addColorStop(0, "#ffffff40");
+      halo.addColorStop(1, "#ffffff00");
+      g.globalAlpha = 1;
+      g.fillStyle = halo;
+      g.fillRect(x - r * 5, y - r * 5, r * 10, r * 10);
+    }
+  }
+}
+
+// Faro sigue el puntero con la cabeza y parpadea de vez en cuando
+function wakeFaro() {
+  const faro = $(".faro");
+  const first = faro.querySelector("img");
+  const poses = [first, ...[1, 2, 3, 4].map((n) => {
+    const image = new Image();
+    image.alt = "";
+    image.src = first.currentSrc.replace("-0.webp", `-${n}.webp`);
+    faro.firstElementChild.after(image);
+    return image;
+  })];
+  const CLOSED = 4;
+  let pose = 0;
+  const show = (n) => { if (poses[n].complete && poses[n].naturalWidth) poses.forEach((image, i) => image.classList.toggle("on", i === n)); };
+  addEventListener("pointermove", (event) => {
+    if (shown > 0.12) return;
+    const box = faro.getBoundingClientRect();
+    const x = (event.clientX - box.left - box.width * 0.4) / innerWidth;
+    pose = x < -0.34 ? 1 : x < -0.02 ? 0 : x < 0.12 ? 2 : 3;
+    show(pose);
+  }, { passive: true });
+  setInterval(() => {
+    if (shown > 0.12 || document.hidden || pose !== 0) return;
+    show(CLOSED);
+    setTimeout(() => show(pose), 140);
+  }, 4300);
+}
+
+async function loadSpace() {
+  try {
+    if (navigator.connection?.saveData) throw new Error("ahorro de datos activado");
+    const { startSpace } = await import("./space.js");
+    await startSpace({ trip, stage, before: plane, progress: () => shown, calm, base: document.body.dataset.base });
+  } catch (error) {
+    console.warn("Sin escena 3D:", error);
+    $(".space")?.remove();
+    still = new Image(); // sin 3D, la estación es una imagen
+    still.className = "still";
+    still.alt = "";
+    still.src = `${document.body.dataset.base}img/world/station.webp`;
+    plane.before(still);
+    render();
+  }
 }
 
 export function startTrip() {
-  document.querySelector("#windows").innerHTML = Array.from({ length: 44 }, (_, i) =>
-    `<path d="M${120 + i * 12} ${146 + Math.abs(i - 20) * 0.16}h6v4h-6z"/>${i < 24 ? `<path d="M${228 + i * 12} 82h6v4h-6z"/>` : ""}`).join("");
-
   let queued = 0;
   const update = () => { queued ||= requestAnimationFrame(() => { queued = 0; render(); }); };
   let width = innerWidth;
-  let height = innerHeight;
   addEventListener("scroll", update, { passive: true });
   addEventListener("resize", () => {
-    // En el móvil la barra del navegador cambia un poco el alto: no hace falta redibujar
-    if (innerWidth !== width || Math.abs(innerHeight - height) > 140) {
-      width = innerWidth;
-      height = innerHeight;
-      drawScene();
-    }
+    if (innerWidth !== width) { width = innerWidth; drawStars(); }
     update();
   });
-  route.addEventListener("click", (event) => {
-    const i = [...route.children].indexOf(event.target.closest("button"));
-    if (i >= 0) scrollTo({ top: trip.offsetTop + stops[i] * length(), behavior: calm.matches ? "auto" : "smooth" });
-  });
-  drawScene();
+  buttons.forEach((button, i) => button.addEventListener("click", () => {
+    scrollTo({ top: trip.offsetTop + stops[i] * length(), behavior: calm.matches ? "auto" : "smooth" });
+  }));
   render();
-  loadSpace();
-}
+  if (!plane.complete) plane.addEventListener("load", render, { once: true });
 
-// El 3D pesa, así que llega cuando la portada ya se ve. Mientras tanto están los dibujos SVG
-function loadSpace() {
-  if (navigator.connection?.saveData) return;
-  const load = async () => {
-    try {
-      await document.fonts.load("900 62px Unbounded"); // el nombre de la nave se pinta con esta letra
-      const { startSpace } = await import("./space.js");
-      startSpace({ trip, stage, before: el.clouds, progress: () => shown, calm });
-    } catch (error) {
-      console.warn("Sin escena 3D, se usan los dibujos:", error);
-      document.querySelector(".space")?.remove();
-    }
+  const later = () => {
+    stage.classList.add("ready");
+    drawStars();
+    if (!calm.matches) wakeFaro();
+    // La escena 3D pesa: se pide cuando alguien empieza el viaje, varias pantallas antes de verla
+    const setOff = () => {
+      if (scrollY === 0 || scrollY > trip.offsetHeight) return;
+      removeEventListener("scroll", setOff);
+      loadSpace();
+    };
+    addEventListener("scroll", setOff, { passive: true });
+    setOff();
   };
-  if (document.readyState === "complete") load();
-  else addEventListener("load", load, { once: true });
+  const idle = window.requestIdleCallback ?? ((f) => setTimeout(f, 200));
+  if (document.readyState === "complete") idle(later);
+  else addEventListener("load", () => idle(later), { once: true });
 }

@@ -2,9 +2,9 @@
 
 Una API estática y pública con personajes del universo de WALL·E. No necesita autenticación ni servidor: los archivos JSON y las imágenes se sirven directamente desde GitHub Pages.
 
-[![Portada de WALLE·API: WALL·E entre torres de chatarra](img/og.jpg)](https://samueleitorme.github.io/walle-api/)
+[![Portada de WALLE·API: el robot Faro en un desierto de antenas](img/og-es.jpg)](https://samueleitorme.github.io/walle-api/)
 
-Visita la [web del proyecto](https://samueleitorme.github.io/walle-api/) para viajar de la Tierra a la Axiom, explorar los personajes y probar la API desde el navegador.
+Visita la [web del proyecto](https://samueleitorme.github.io/walle-api/) para seguir a Faro hasta la estación Alba, conocer a los personajes y probar la API desde el navegador.
 
 ## Endpoints
 
@@ -52,29 +52,41 @@ Para cambiar de idioma, sustituye `es` por `en` o `de` en la URL.
 
 ## La web
 
-Está hecha con HTML, CSS y JavaScript, sin frameworks ni compilación. El espacio de la portada es una escena 3D; si el navegador no tiene WebGL, se ven dibujos en su lugar. Está en español, inglés y alemán, y cada personaje tiene su propio enlace, por ejemplo [`#eve`](https://samueleitorme.github.io/walle-api/#eve).
+Está hecha con HTML, CSS y JavaScript, sin frameworks. Hay una página por idioma: `/`, `/en/` y `/de/`. Cada personaje tiene su propio enlace, por ejemplo [`#eve`](https://samueleitorme.github.io/walle-api/#eve).
+
+Los HTML, `404.html` y `sitemap.xml` se generan a partir de los JSON de la API y de `tools/texts.mjs`. No los edites a mano. Después de cambiar un texto o un personaje, ejecuta (no hay que instalar nada, solo tener Node):
+
+```sh
+node tools/build.mjs
+```
 
 | Archivo | Qué hace |
 | --- | --- |
-| `js/main.js` | Arranque, consola de personajes, fichas y cambio de idioma |
-| `js/trip.js` | El viaje de la portada, dibujado por capas según el scroll |
-| `js/space.js` | La escena 3D: luces, cámara y movimiento |
-| `js/ship.js`, `js/satellites.js` | La nave y los satélites, modelados por código |
-| `js/lab.js` | El probador de la API |
-| `js/copy.js` | Los botones de copiar |
-| `js/i18n.js` | Los textos en los tres idiomas |
-| `img/cut/`, `img/thumb/` | Personajes recortados sin fondo, en grande y en miniatura |
+| `tools/texts.mjs` | Los textos en los tres idiomas |
+| `tools/build.mjs` | La plantilla de la página |
+| `js/main.js` | La sala de correo, las postales y la cabecera |
+| `js/trip.js` | El viaje de la portada, por capas según el scroll |
+| `js/space.js` | La escena 3D: satélites y estación |
+| `js/lab.js`, `js/copy.js` | El probador de la API y los botones de copiar |
+| `img/world/`, `models/` | Las escenas renderizadas y los modelos 3D |
+| `img/cut/`, `img/thumb/`, `img/stamp/` | Los retratos de los personajes, recortados y en pequeño |
+| `tools/art/` | Los modelos y escenas, escritos en Python para Blender |
+| `tools/og.mjs` | Las imágenes para compartir en redes |
 
-Para verla en local hace falta un servidor, porque los datos se cargan con `fetch`:
+Para verla en local hace falta un servidor:
 
 ```sh
 python3 -m http.server 8000
 ```
 
+## El arte
+
+Faro, el desierto de antenas, los satélites y la estación Alba son diseños propios. Están modelados por código en `tools/art/` y se renderizaron con Blender 5 (Cycles). Para rehacerlos: `pip install bpy numpy pillow`, ejecuta la escena que quieras, por ejemplo `python tools/art/world.py near d 1 renders/near_d.png`, y convierte los renders con `images.py` y los modelos con `meshes.py`.
+
 ## Créditos
 
-Las imágenes se han obtenido de [Wayback API Archive](https://wayback-api.archive.org/). Este es un proyecto de fans no oficial; los personajes y la propiedad intelectual de WALL·E pertenecen a sus respectivos propietarios.
+Los retratos de los personajes se han obtenido de [Wayback API Archive](https://wayback-api.archive.org/). Este es un proyecto de fans no oficial, sin relación con Disney ni con Pixar; los personajes y la propiedad intelectual de WALL·E pertenecen a sus respectivos propietarios.
 
-La nave y los satélites en 3D son diseños propios. El 3D usa [three.js](https://threejs.org/) 0.170.0, con licencia MIT, incluida en `js/vendor/`.
+El 3D usa [three.js](https://threejs.org/) 0.170.0, con licencia MIT, incluida en `js/vendor/`.
 
-Tipografías: [Unbounded](https://fonts.google.com/specimen/Unbounded) y [Figtree](https://fonts.google.com/specimen/Figtree), con licencia SIL Open Font License 1.1.
+Tipografías: [Caprasimo](https://fonts.google.com/specimen/Caprasimo), [Figtree](https://fonts.google.com/specimen/Figtree) y [DM Mono](https://fonts.google.com/specimen/DM+Mono), con licencia SIL Open Font License 1.1.
